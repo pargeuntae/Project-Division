@@ -1,132 +1,993 @@
 <!DOCTYPE html>
-<html lang="en">
-   <head>
-      <!-- basic -->
-      <meta charset="utf-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <!-- mobile metas -->
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
-      <!-- site metas -->
-      <title>CoBsine</title>
-      <meta name="keywords" content="">
-      <meta name="description" content="">
-      <meta name="author" content="">
-      <!-- bootstrap css -->
-      <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-      <!-- style css -->
-      <link rel="stylesheet" type="text/css" href="css/style.css">
-      <!-- Responsive-->
-      <link rel="stylesheet" href="css/responsive.css">
-      <!-- fevicon -->
-      <link rel="icon" href="images/fevicon.png" type="image/gif" />
-      <!-- Scrollbar Custom CSS -->
-      <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
-      <!-- Tweaks for older IEs-->
-      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
-      <!-- fonts -->
-      <link href="https://fonts.googleapis.com/css?family=Poppins:400,700|Roboto:400,700&display=swap" rel="stylesheet">
-      <!-- owl stylesheets --> 
-      <link rel="stylesheet" href="css/owl.carousel.min.css">
-      <link rel="stylesheet" href="css/owl.theme.default.min.css">
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
-   </head>
-   <body>
-      <!--header section start -->
-      <div class="header_section">
-         <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="logo"><a href="index.html"><img src="logo.png"></a></div>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <form class="form-inline my-2 my-lg-0">
-                 </form>
-            </div>
-         </nav>
-                               <!-- Wrapper for slides -->
-                        <div class="carousel-inner">
-                           <div class="carousel-item active">
-                              <div class="container">
-                                 <div class="banner_main">
-                                    <h1 class="banner_taital">출장 및 휴가</h1>
-                                    <p class="banner_text"> 휴가 : 전기탁(2/2(금)</p>
-                                    <p class="banner_text"> 휴가 : 전완우(2/7~8)</p>
-                                    <p class="banner_text"> 근태 :</p>
-                                    <p class="banner_text"> 출장 : 차봉근(2/2), 남해삼동관련 보고 </p>
-                                    <p class="banner_text"> 출장 : 이은진(2/5), 송파하남-북부청사 회의</p>                                   
-                                    </div>
-                                    <a href="http://ep.isaneng.co.kr/default_ISAN.aspx" target="_blank">이산홈피로 이동</a>
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                           <div class="carousel-item">
-                              <div class="container">
-                                 <div class="banner_main">
-                                    <h1 class="banner_taital">공지사항</h1>
-                                    <p class="banner_text">  </p>
-                                    <p class="banner_text">1/22 :임원 운영계획서와 같이 매주 금요일 본부장님 회의안건으로 준비(별도 자료는 필요없음)  </p>
-                                    <p class="banner_text"> :  </p>
-                                    <p class="banner_text">1/21 : 송주홍이사 장기 출장(2개월) : 지반조사 시행중-송주홍 </p>
-                                    <div class="btn_main">
-                                       
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                           <div class="carousel-item">
-                              <div class="container">
-                                 <div class="banner_main">
-                                    <h1 class="banner_taital">팀별 핵심사항</h1>
-                                    <p class="banner_text">1팀 : </p>
-                                    <p class="banner_text">2팀 :</p>                          
-                                    <p class="banner_text">3팀 : </p>                          
-                                    
-                                    <div class="btn_main">
-                                       
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                           <div class="carousel-item">
-                              <div class="container">
-                                 <div class="banner_main">
-                                    <h1 class="banner_taital">행사</h1>
-                                    <p class="banner_text">     </p>
-                                       <p class="banner_text">    </p>
-                                       <p class="banner_text">    </p>
-                                       <p class="banner_text">회식 : 부서회식(1/31)</p>
-                                        
-                                    <div class="btn_main">
-                                       
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                <h1> 설명자료</h1>
-      <p class="banner_text">우리부서와 관계있는 중요 자료는 T방을 이용하여 공유함</p>    
-        <p class="banner_text">행정처리건 공유합니다. </p> 
-                           <img src="07.jpg">    
-        <p class="banner_text">행정처리건 공유합니다. </p> 
-                           <img src="06.jpg">
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Daum AI Portal - 나만의 집중 포털</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Noto Sans KR Webfonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+      background-color: #f4f6f8;
+      color: #1e293b;
+      scroll-behavior: smooth;
+    }
+    /* Daum Portal Signature Search Bar Border */
+    .daum-search-box {
+      border: 2px solid #2563eb;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+    .daum-search-box:focus-within {
+      border-color: #1d4ed8;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.16);
+    }
+    /* Custom Scrollbar for horizontal tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Edit mode highlight */
+    .edit-highlight {
+      outline: 2px dashed #f59e0b;
+      outline-offset: 2px;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
 
-       <p class="banner_text">보강토 옹벽에 대한 개인 자료 공유합니다. </p> 
-                           <img src="01.jpg">
-                           <img src="02.jpg">
-                             <img src="03.jpg">
-                           <img src="04.jpg">
-                           <img src="05.jpg">
-      <p class="banner_text">T:\# 2팀 모음 #\01 개인별\차봉근\01 성주 작은지구 급경사지 발주내역서 작성\04 발주내역서 작성\성주 발주내역서-차봉근</p> 
-                           <img src="15.jpg">
-                           <img src="14.jpg">
-       <p class="banner_text"> 현재는 관심있는 사람 없음으로 보고  </p>     
-                           <img src="12.jpg">
-                           <img src="13.jpg">
-       <p class="banner_text">  </p>     
-                         
-                            <div class="contact_section layout_padding">
-         
-   </body>
+  <!-- Toast Notification Banner (Replaces alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">저장되었습니다.</span>
+  </div>
+
+  <!-- Custom Modal for Adding/Editing Quick Links & Feed Items -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex justify-between items-center mb-4">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">항목 편집</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-4"></div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200">취소</button>
+        <button id="modal-save-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. TOP EDITABLE BAR & GITHUB EXPORT HEADER (상단 수정/배포 컨트롤 영역)
+       ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Editable Top Motto / Announcement Banner -->
+      <div class="flex items-center gap-2 flex-1 min-w-[240px]">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">MY FOCUS</span>
+        <div id="top-banner-text"
+             contenteditable="false"
+             onblur="saveTopBanner(this.innerText)"
+             class="text-sm font-medium text-slate-700 truncate px-1.5 py-0.5 rounded transition-colors">
+          쇼츠·포털 알고리즘 대신 나만의 성장 피드 | 오늘도 한 걸음 더
+        </div>
+      </div>
+
+      <!-- Control Buttons: Edit Mode & Export daumindex.html for GitHub -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">자동 저장됨</span>
+        <button id="toggle-edit-btn" onclick="toggleEditMode()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-1.5 cursor-pointer">
+          <span>✏️</span>
+          <span id="edit-btn-label">상단/피드 편집</span>
+        </button>
+        <button onclick="exportUpdatedHTML()"
+                title="현재 수정된 모든 내용을 담은 daumindex.html 파일을 다운로드하여 GitHub에 바로 업로드할 수 있습니다."
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+          <span>⬇️</span>
+          <span>daumindex.html 내보내기</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. DAUM-STYLE HERO SEARCH & EDITABLE QUICK-LINK BAR
+       ===================================================================== -->
+  <section class="bg-white border-b border-slate-200 pt-7 pb-6">
+    <div class="max-w-4xl mx-auto px-4">
+      <!-- Daum-inspired Clean Logo & Search Form -->
+      <div class="flex flex-col md:flex-row items-center gap-4">
+        <!-- Custom Brand Logo -->
+        <a href="#top" onclick="resetToDefaultTab()" class="flex items-baseline gap-1 select-none shrink-0 group">
+          <span class="text-3xl font-black tracking-tight bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">Daum</span>
+          <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-slate-900 text-white group-hover:bg-blue-600 transition">MY AI</span>
+        </a>
+
+        <!-- Search Box (Direct Search without distracting portal feeds) -->
+        <form onsubmit="handleSearch(event)" class="w-full flex-1">
+          <div class="daum-search-box rounded-full bg-white flex items-center px-3 py-1.5 transition-all">
+            <select id="search-engine" aria-label="검색 엔진 선택"
+                    class="text-xs sm:text-sm font-bold text-blue-700 bg-transparent pr-2 mr-2 border-r border-slate-200 focus:outline-none cursor-pointer">
+              <option value="google">Google</option>
+              <option value="naver">Naver</option>
+              <option value="kds">KDS/KCS 기준</option>
+              <option value="youtube">YouTube 검색</option>
+              <option value="github">GitHub</option>
+              <option value="scholar">학술/논문</option>
+            </select>
+            <input id="search-input" type="text" placeholder="목적 있는 검색어 입력 (엔터 시 새 탭으로 깔끔하게 검색)"
+                   class="w-full text-sm sm:text-base text-slate-800 placeholder-slate-400 bg-transparent focus:outline-none py-1" />
+            <button type="submit" aria-label="검색"
+                    class="ml-2 p-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition shrink-0 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Editable Quick-Links Bar (Daum Portal Style Icon Shortcuts) -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-400">자주 쓰는 핵심 도구 & 바로가기</span>
+          <button id="add-link-btn" onclick="openQuickLinkModal()" class="hidden text-xs font-bold text-amber-600 hover:text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 cursor-pointer">
+            + 바로가기 추가
+          </button>
+        </div>
+        <div id="quick-links-container" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. MAIN 2-COLUMN PORTAL LAYOUT (Left Main Feed 68% / Right Sidebar 32%)
+       ===================================================================== -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Daum-Style Category Tab Feed (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-4">
+        <!-- Category Navigation Tabs -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-200 px-3 pt-2 bg-slate-50/70">
+            <nav id="feed-tabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="관심사 탭">
+              <!-- Tabs rendered via JS -->
+            </nav>
+            <button onclick="openAddFeedCardModal()"
+                    class="shrink-0 ml-2 mb-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition cursor-pointer">
+              + 카드 추가
+            </button>
+          </div>
+
+          <!-- Active Tab Sub-header & Interactive Mini-Tool -->
+          <div id="tab-subtool-area" class="p-4 bg-gradient-to-r from-blue-50/60 to-indigo-50/40 border-b border-slate-100">
+            <!-- Dynamic mini-tool per category -->
+          </div>
+
+          <!-- Active Tab Content Cards -->
+          <div id="feed-cards-container" class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Feed cards rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Bottom Quick Scratchpad / Reading & Tech Note -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">📝</span>
+              <h2 class="text-base font-bold text-slate-900">빠른 아이디어 & 실무·독서 스크래치패드</h2>
+            </div>
+            <span class="text-xs text-slate-400">입력 즉시 브라우저 저장 (HTML 내보내기 시 포함)</span>
+          </div>
+          <textarea id="scratchpad-textarea" rows="3"
+                    oninput="saveScratchpad(this.value)"
+                    placeholder="검토 중인 설계 아이디어, 오늘 외운 영어/스페인어 문장, 읽은 책 구절을 자유롭게 적어두세요..."
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none transition"></textarea>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Personal Dashboard Sidebar (4 cols on lg) -->
+      <aside class="lg:col-span-4 space-y-5">
+
+        <!-- Widget 1: Shorts Detox & Focus Timer (뽀모도로 집중 타이머) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <h2 class="text-sm font-extrabold text-slate-900">쇼츠 방어 · 집중 타이머</h2>
+            </div>
+            <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+              <span class="text-xs">🔥</span>
+              <span class="text-xs font-bold text-amber-800">노쇼츠 <span id="streak-count">1</span>일째</span>
+              <button onclick="incrementStreak()" title="오늘도 쇼츠 안 봄 +1일" class="ml-1 text-xs font-black text-amber-700 hover:text-amber-900 cursor-pointer">+</button>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-4 text-center">
+            <div id="timer-mode-label" class="text-xs font-semibold text-blue-300 mb-1">딥워크 집중 모드 (25분)</div>
+            <div id="timer-display" class="text-4xl font-black tracking-wider font-mono my-1">25:00</div>
+            <div class="flex justify-center gap-2 mt-3">
+              <button id="timer-start-btn" onclick="toggleTimer()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition cursor-pointer">
+                시작
+              </button>
+              <button onclick="resetTimer(25)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 transition cursor-pointer">
+                25분
+              </button>
+              <button onclick="resetTimer(5)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 transition cursor-pointer">
+                5분 휴식
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget 2: Today's Routine & To-Do Checklist -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <span>✅</span> 오늘의 핵심 루틴 & 할 일
+            </h2>
+            <span id="todo-progress" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0/0</span>
+          </div>
+
+          <form onsubmit="addTodo(event)" class="flex gap-1.5 mb-3">
+            <input id="new-todo-input" type="text" placeholder="할 일 추가 (예: 안양천 7km 러닝)"
+                   class="flex-1 text-xs sm:text-sm rounded-xl border border-slate-200 px-3 py-2 focus:border-blue-500 focus:outline-none" />
+            <button type="submit" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-blue-600 transition shrink-0 cursor-pointer">
+              추가
+            </button>
+          </form>
+
+          <ul id="todo-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+            <!-- Rendered via JS -->
+          </ul>
+        </div>
+
+        <!-- Widget 3: Daily Gratitude & Small Wins (감사 한 줄) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <span>🌱</span> 오늘의 감사 & 성취 기록
+            </h2>
+            <span id="today-date-label" class="text-xs text-slate-400"></span>
+          </div>
+          <p class="text-xs text-slate-500 mb-2.5">유튜브 쇼츠 대신 오늘 내가 해낸 작은 성취나 감사한 일을 적어보세요.</p>
+          <textarea id="gratitude-input" rows="2"
+                    oninput="saveGratitude(this.value)"
+                    placeholder="예: 아침에 포털 뉴스 대신 영작 3문장과 푸시업을 완료했다."
+                    class="w-full rounded-xl border border-slate-200 bg-amber-50/40 p-2.5 text-xs sm:text-sm text-slate-800 focus:bg-white focus:border-amber-400 focus:outline-none transition"></textarea>
+        </div>
+
+        <!-- Widget 4: GitHub Upgrade Guide Box -->
+        <div class="bg-slate-800 text-slate-200 rounded-2xl p-4 text-xs space-y-2">
+          <div class="font-bold text-white flex items-center justify-between">
+            <span>🚀 GitHub 계속 업그레이드 팁</span>
+            <button onclick="resetAllDataToDefault()" class="text-[11px] text-slate-400 hover:text-rose-300 underline cursor-pointer">초기값 복원</button>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            상단 <b>[상단/피드 편집]</b>으로 링크와 카드를 고친 뒤 <b>[daumindex.html 내보내기]</b>를 누르면 현재 데이터가 코드에 내장된 HTML 파일이 저장됩니다. 이를 GitHub 저장소에 덮어쓰면 어느 기기에서도 최신 상태로 열립니다.
+          </p>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+      <span>My Personalized Daum-Style AI Portal (`daumindex.html`)</span>
+      <span>No Shorts · Deep Work · Continuous Upgrade via GitHub</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       4. APPLICATION STATE & LOGIC (Vanilla JS + Self-Exporting HTML Engine)
+       ===================================================================== -->
+  <script>
+    // [INITIAL_STATE_START] -> Export 기능 실행 시 이 블록의 데이터가 최신 상태로 자동 갱신됩니다.
+    const DEFAULT_STATE = {
+      bannerText: "쇼츠·포털 알고리즘 대신 나만의 성장 피드 | 오늘도 한 걸음 더",
+      streak: 1,
+      activeTab: "engineering",
+      scratchpad: "• 사면안정 검토 시 지하수위 조건(우기에 따른 포화도 변화) 및 KDS 11 90 00 기준 재확인\n• 주말 안양천~학의천 코스로 티티카카 P10HD 라이딩 25km 목표",
+      gratitude: "무의식적으로 포털 메인에 들어가는 습관을 멈추고 나만의 대시보드를 구축했다.",
+      quickLinks: [
+        { id: "ql1", title: "국가건설기준", url: "https://www.kcsc.re.kr/", icon: "🏗️" },
+        { id: "ql2", title: "네이버 지도", url: "https://map.naver.com/", icon: "🗺️" },
+        { id: "ql3", title: "GitHub", url: "https://github.com/", icon: "🐙" },
+        { id: "ql4", title: "안양 호계도서관", url: "https://lib.anyang.go.kr/hogye/index.do", icon: "📚" },
+        { id: "ql5", title: "안양 날씨", url: "https://weather.naver.com/", icon: "🌤️" },
+        { id: "ql6", title: "삼성 라이온즈", url: "https://www.samsunglions.com/", icon: "🦁" },
+        { id: "ql7", title: "Google 캘린더", url: "https://calendar.google.com/", icon: "📅" },
+        { id: "ql8", title: "Gemini AI", url: "https://gemini.google.com/", icon: "✨" }
+      ],
+      tabs: [
+        { id: "engineering", label: "실무·지반공학", icon: "📐" },
+        { id: "language", label: "영자신문·어학", icon: "🌍" },
+        { id: "fitness", label: "러닝·라이딩·골프", icon: "🚴" },
+        { id: "lifestyle", label: "독서·반려식물·요리", icon: "🌿" },
+        { id: "sports", label: "스포츠·문화", icon: "⚾" }
+      ],
+      cards: {
+        engineering: [
+          {
+            id: "c_eng1",
+            badge: "KDS / KCS 기준",
+            title: "비탈면 및 옹벽 설계 핵심 체크리스트",
+            content: "• KDS 11 90 00 (비탈면 설계기준): 건기 1.5, 우기 1.2(또는 1.3), 지진시 1.1 안전율 확인\n• KDS 11 80 00 (옹벽): 활동(1.5), 전도(2.0), 지지력(3.0) 및 배수공 계획 점검",
+            link: "https://www.kcsc.re.kr/"
+          },
+          {
+            id: "c_eng2",
+            badge: "해석 실무 노트",
+            title: "Slope/W · GeoStudio & 지반정수 산정 메모",
+            content: "• N치 기반 내부마찰각(φ) 추정 시 심도 및 유효상재압 보정 여부 확인\n• 점성토 비배수전단강도(cu)와 압밀시험 결과 비교 검토",
+            link: ""
+          }
+        ],
+        language: [
+          {
+            id: "c_lang1",
+            badge: "토목·지반 영단어",
+            title: "오늘의 전공 영어 핵심 표현",
+            content: "• Factor of Safety (안전율) / Pore Water Pressure (간극수압)\n• Shear Strength Parameters (전단강도정수) / Slope Stability Analysis (사면안정해석)",
+            link: "https://en.dict.naver.com/"
+          },
+          {
+            id: "c_lang2",
+            badge: "다국어 한 줄",
+            title: "일본어 · 중국어 · 스페인어 인사 & 여행 표현",
+            content: "• [일] 今日も一歩ずつ前に進みましょう。(오늘도 한 걸음씩 앞으로 나아갑시다)\n• [서] Poco a poco se va lejos. (조금씩 가다 보면 멀리 간다)",
+            link: ""
+          }
+        ],
+        fitness: [
+          {
+            id: "c_fit1",
+            badge: "러닝 & 트레드밀",
+            title: "안양중앙공원·안양천 6~10km / 인클라인 루틴",
+            content: "• 야외 러닝: 케이던스 175~180 유지, 호흡 리듬 일정하게\n• 실내 헬스: 트레드밀 경사도(Incline) 25 유산소 + 푸시업 3세트",
+            link: ""
+          },
+          {
+            id: "c_fit2",
+            badge: "라이딩 & 골프",
+            title: "티티카카 P10HD 미니벨로 & 골프 연습 메모",
+            content: "• 라이딩 전 타이어 공기압 및 폴딩 경첩 잠금 상태 확인\n• 골프: 백스윙 탑에서 힘 빼기, 10m 이내 퍼팅 거리감 집중 훈련",
+            link: ""
+          }
+        ],
+        lifestyle: [
+          {
+            id: "c_life1",
+            badge: "반려식물 케어",
+            title: "동양란 · 녹보수 · 보리녹차 나무 관리 일지",
+            content: "• 동양란: 통풍 중요, 겉흙이 완전히 마른 뒤 오전 중 관수\n• 녹보수 & 보리녹차 나무: 직사광선 피한 밝은 간접광 유지 및 잎 분무",
+            link: ""
+          },
+          {
+            id: "c_life2",
+            badge: "호계도서관 & 홈쿠킹",
+            title: "이번 주 대출 도서 & 건강한 집밥 레시피",
+            content: "• 호계도서관 희망도서 및 인문·과학 신간 대출 목록 확인\n• 주말 집밥: 저염식 단백질 위주 한 끼 레시피 정리",
+            link: "https://lib.anyang.go.kr/hogye/index.do"
+          }
+        ],
+        sports: [
+          {
+            id: "c_spo1",
+            badge: "프로야구 & 해외축구",
+            title: "삼성 라이온즈 · 이정후(SF) · 코리안리거",
+            content: "• 삼성 라이온즈 경기 일정 및 주요 선발 로테이션 체크\n• 이정후, 손흥민, 이강인, 김민재 경기 하이라이트만 깔끔하게 확인",
+            link: "https://sports.news.naver.com/"
+          },
+          {
+            id: "c_spo2",
+            badge: "골프 투어 & 영화",
+            title: "PGA / KLPGA 주요 대회 & 추천 영화 목록",
+            content: "• 주말 PGA 및 KLPGA 파이널 라운드 리더보드 확인\n• 쇼츠 대신 주말에 몰입해서 볼 명작 영화 1편 선정하기",
+            link: ""
+          }
+        ]
+      },
+      todos: [
+        { id: "t1", text: "포털 뉴스/쇼츠 열지 않고 오늘 할 일 3가지 먼저 끝내기", done: false },
+        { id: "t2", text: "지반 설계 보고서 검토 및 KDS 기준 확인", done: false },
+        { id: "t3", text: "영어 한 줄 영작 및 안양천 러닝/운동 40분", done: false }
+      ]
+    };
+    // [INITIAL_STATE_END]
+
+    const STORAGE_KEY = "my_daum_ai_portal_v1";
+    let appState = loadState();
+    let isEditMode = false;
+
+    // Timer state
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    // Load from localStorage or fallback to embedded DEFAULT_STATE
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.error("Failed to load localStorage:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const badge = document.getElementById("last-saved-badge");
+        if (badge) {
+          const now = new Date();
+          badge.textContent = `저장됨 (${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")})`;
+        }
+      } catch (e) {
+        showToast("저장 공간 오류가 발생했습니다.", "⚠️");
+      }
+    }
+
+    function showToast(msg, icon = "✅") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      // Banner & Streak & Scratchpad & Gratitude
+      const bannerEl = document.getElementById("top-banner-text");
+      bannerEl.innerText = appState.bannerText;
+      bannerEl.contentEditable = isEditMode ? "true" : "false";
+      bannerEl.classList.toggle("edit-highlight", isEditMode);
+
+      document.getElementById("streak-count").textContent = appState.streak;
+      document.getElementById("scratchpad-textarea").value = appState.scratchpad || "";
+      document.getElementById("gratitude-input").value = appState.gratitude || "";
+
+      const today = new Date();
+      document.getElementById("today-date-label").textContent =
+        `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
+
+      renderQuickLinks();
+      renderTabs();
+      renderSubtool();
+      renderFeedCards();
+      renderTodos();
+    }
+
+    function renderQuickLinks() {
+      const container = document.getElementById("quick-links-container");
+      const addBtn = document.getElementById("add-link-btn");
+      addBtn.classList.toggle("hidden", !isEditMode);
+
+      container.innerHTML = appState.quickLinks.map((link, idx) => `
+        <div class="relative group">
+          <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer"
+             onclick="${isEditMode ? `event.preventDefault(); openQuickLinkModal(${idx});` : ""}"
+             class="flex flex-col items-center justify-center p-2.5 rounded-2xl border ${isEditMode ? "border-amber-400 bg-amber-50/40" : "border-slate-100 bg-slate-50/70 hover:bg-blue-50/70 hover:border-blue-200"} transition text-center">
+            <span class="text-2xl mb-1">${escapeHtml(link.icon || "🔗")}</span>
+            <span class="text-xs font-semibold text-slate-700 truncate w-full">${escapeHtml(link.title)}</span>
+          </a>
+          ${isEditMode ? `
+            <button onclick="deleteQuickLink(${idx})" title="삭제"
+                    class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow cursor-pointer">
+              ✕
+            </button>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById("feed-tabs");
+      nav.innerHTML = appState.tabs.map(tab => {
+        const active = tab.id === appState.activeTab;
+        return `
+          <button onclick="switchTab('${tab.id}')"
+                  class="px-3.5 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 transition cursor-pointer flex items-center gap-1.5 ${
+                    active
+                      ? "border-blue-600 text-blue-700 bg-white rounded-t-xl"
+                      : "border-transparent text-slate-500 hover:text-slate-800"
+                  }">
+            <span>${tab.icon}</span>
+            <span>${escapeHtml(tab.label)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Category-specific interactive mini-widget at top of feed
+    function renderSubtool() {
+      const box = document.getElementById("tab-subtool-area");
+      const tab = appState.activeTab;
+
+      if (tab === "engineering") {
+        box.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold text-blue-700">⚡ 토질·기초 간이 주동토압계수(Ka) 계산기</span>
+              <p class="text-[11px] text-slate-500">Rankine 공식 Ka = tan²(45° - φ/2) 즉시 산출</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-semibold text-slate-700">내부마찰각 φ(°):</label>
+              <input id="phi-input" type="number" value="30" min="0" max="50" oninput="calcKa()"
+                     class="w-16 px-2 py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white text-center" />
+              <span class="text-xs font-bold text-slate-800 bg-white px-2.5 py-1 rounded-lg border border-blue-200">
+                Ka = <span id="ka-result" class="text-blue-700">0.333</span>
+              </span>
+            </div>
+          </div>
+        `;
+      } else if (tab === "language") {
+        box.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-indigo-700">🗣️ 오늘의 한·영 양방향 영작 퀴즈</span>
+              <p class="text-xs font-medium text-slate-800 mt-0.5">"사면의 안전율을 확보하기 위해 배수 대책을 수립해야 한다."</p>
+              <p id="eng-quiz-ans" class="hidden text-xs font-bold text-blue-700 mt-1">
+                → "Drainage measures must be established to ensure the slope's factor of safety."
+              </p>
+            </div>
+            <button onclick="document.getElementById('eng-quiz-ans').classList.toggle('hidden')"
+                    class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">
+              영작 정답 보기/숨기기
+            </button>
+          </div>
+        `;
+      } else if (tab === "fitness") {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-emerald-800">🏃 오늘의 컨디션 & 운동 목표</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 font-semibold text-slate-700">러닝 6~10km</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 font-semibold text-slate-700">티티카카 P10HD</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 font-semibold text-slate-700">트레드밀 경사 25</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 font-semibold text-slate-700">퍼팅 30회</span>
+            </div>
+          </div>
+        `;
+      } else if (tab === "lifestyle") {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-teal-800">🪴 반려식물 물주기 & 도서관 루틴</span>
+            <span class="text-slate-600">동양란 · 녹보수 · 보리녹차 나무 상태를 카드로 기록해 두세요.</span>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-slate-800">🏆 스포츠 & 문화 포커스</span>
+            <span class="text-slate-600">가십 기사 클릭 대신 응원하는 팀과 선수 경기 일정만 깔끔하게 확인합니다.</span>
+          </div>
+        `;
+      }
+    }
+
+    function calcKa() {
+      const phi = parseFloat(document.getElementById("phi-input").value) || 0;
+      const rad = ((45 - phi / 2) * Math.PI) / 180;
+      const ka = Math.pow(Math.tan(rad), 2);
+      document.getElementById("ka-result").textContent = ka.toFixed(3);
+    }
+
+    function renderFeedCards() {
+      const container = document.getElementById("feed-cards-container");
+      const list = appState.cards[appState.activeTab] || [];
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-10 text-slate-400 text-sm">
+            등록된 카드가 없습니다. 우측 상단 <b>[+ 카드 추가]</b> 버튼으로 나만의 노트를 만들어보세요.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((card, idx) => `
+        <article class="rounded-2xl border border-slate-200 bg-white p-4 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">${escapeHtml(card.badge || "메모")}</span>
+              <div class="flex items-center gap-1">
+                <button onclick="openEditFeedCardModal(${idx})" title="카드 수정"
+                        class="text-xs text-slate-400 hover:text-blue-600 px-1.5 py-0.5 rounded cursor-pointer">수정</button>
+                <button onclick="deleteFeedCard(${idx})" title="카드 삭제"
+                        class="text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded cursor-pointer">삭제</button>
+              </div>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2 leading-snug">${escapeHtml(card.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 whitespace-pre-line leading-relaxed">${escapeHtml(card.content)}</p>
+          </div>
+          ${card.link ? `
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex justify-end">
+              <a href="${escapeHtml(card.link)}" target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1">
+                <span>바로가기 열기</span>
+                <span>↗</span>
+              </a>
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    function renderTodos() {
+      const listEl = document.getElementById("todo-list");
+      const doneCount = appState.todos.filter(t => t.done).length;
+      document.getElementById("todo-progress").textContent = `${doneCount}/${appState.todos.length}`;
+
+      listEl.innerHTML = appState.todos.map((todo, idx) => `
+        <li class="flex items-center justify-between gap-2 p-2 rounded-xl border ${todo.done ? "bg-slate-50 border-slate-100" : "bg-white border-slate-200"}">
+          <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${todo.done ? "checked" : ""} onchange="toggleTodo(${idx})"
+                   class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" />
+            <span class="text-xs sm:text-sm truncate ${todo.done ? "line-through text-slate-400" : "text-slate-800 font-medium"}">
+              ${escapeHtml(todo.text)}
+            </span>
+          </label>
+          <button onclick="deleteTodo(${idx})" class="text-xs text-slate-400 hover:text-rose-500 px-1 cursor-pointer">✕</button>
+        </li>
+      `).join("");
+    }
+
+    // =========================================================================
+    // USER INTERACTIONS & CRUD
+    // =========================================================================
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById("toggle-edit-btn");
+      const label = document.getElementById("edit-btn-label");
+      if (isEditMode) {
+        btn.classList.remove("bg-white", "text-slate-700", "border-slate-300");
+        btn.classList.add("bg-amber-500", "text-white", "border-amber-500");
+        label.textContent = "편집 완료";
+        showToast("편집 모드: 상단 문구와 바로가기 아이콘을 클릭해 수정하세요.", "✏️");
+      } else {
+        btn.classList.add("bg-white", "text-slate-700", "border-slate-300");
+        btn.classList.remove("bg-amber-500", "text-white", "border-amber-500");
+        label.textContent = "상단/피드 편집";
+        saveTopBanner(document.getElementById("top-banner-text").innerText);
+      }
+      renderAll();
+    }
+
+    function saveTopBanner(text) {
+      const cleaned = text.trim();
+      if (cleaned) {
+        appState.bannerText = cleaned;
+        persistState();
+      }
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const query = document.getElementById("search-input").value.trim();
+      const engine = document.getElementById("search-engine").value;
+      if (!query) {
+        showToast("검색어를 입력해주세요.", "🔍");
+        return;
+      }
+      const encoded = encodeURIComponent(query);
+      let url = `https://www.google.com/search?q=${encoded}`;
+      if (engine === "naver") url = `https://search.naver.com/search.naver?query=${encoded}`;
+      else if (engine === "kds") url = `https://www.google.com/search?q=site:kcsc.re.kr+${encoded}`;
+      else if (engine === "youtube") url = `https://www.youtube.com/results?search_query=${encoded}`;
+      else if (engine === "github") url = `https://github.com/search?q=${encoded}`;
+      else if (engine === "scholar") url = `https://scholar.google.com/scholar?q=${encoded}`;
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      persistState();
+      renderTabs();
+      renderSubtool();
+      renderFeedCards();
+    }
+
+    function resetToDefaultTab() {
+      switchTab(appState.tabs[0].id);
+    }
+
+    function saveScratchpad(val) {
+      appState.scratchpad = val;
+      persistState();
+    }
+
+    function saveGratitude(val) {
+      appState.gratitude = val;
+      persistState();
+    }
+
+    function incrementStreak() {
+      appState.streak = (appState.streak || 0) + 1;
+      persistState();
+      document.getElementById("streak-count").textContent = appState.streak;
+      showToast(`노쇼츠 ${appState.streak}일 달성! 훌륭합니다.`, "🔥");
+    }
+
+    // Todos
+    function addTodo(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-todo-input");
+      const text = input.value.trim();
+      if (!text) return;
+      appState.todos.unshift({ id: "t_" + Date.now(), text, done: false });
+      input.value = "";
+      persistState();
+      renderTodos();
+    }
+
+    function toggleTodo(idx) {
+      appState.todos[idx].done = !appState.todos[idx].done;
+      persistState();
+      renderTodos();
+    }
+
+    function deleteTodo(idx) {
+      appState.todos.splice(idx, 1);
+      persistState();
+      renderTodos();
+    }
+
+    // Quick Links Modal
+    function openQuickLinkModal(editIdx = null) {
+      const isEdit = editIdx !== null;
+      const item = isEdit ? appState.quickLinks[editIdx] : { icon: "🔗", title: "", url: "https://" };
+
+      document.getElementById("modal-title").textContent = isEdit ? "바로가기 수정" : "새 바로가기 추가";
+      document.getElementById("modal-body").innerHTML = `
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">아이콘 (이모지)</label>
+          <input id="m-ql-icon" type="text" value="${escapeHtml(item.icon)}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">이름</label>
+          <input id="m-ql-title" type="text" value="${escapeHtml(item.title)}" placeholder="예: 네이버 날씨" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">연결 URL</label>
+          <input id="m-ql-url" type="url" value="${escapeHtml(item.url)}" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+      `;
+
+      document.getElementById("modal-save-btn").onclick = () => {
+        const icon = document.getElementById("m-ql-icon").value.trim() || "🔗";
+        const title = document.getElementById("m-ql-title").value.trim();
+        const url = document.getElementById("m-ql-url").value.trim();
+        if (!title || !url) {
+          showToast("이름과 URL을 모두 입력해주세요.", "⚠️");
+          return;
+        }
+        if (isEdit) {
+          appState.quickLinks[editIdx] = { ...item, icon, title, url };
+        } else {
+          appState.quickLinks.push({ id: "ql_" + Date.now(), icon, title, url });
+        }
+        persistState();
+        renderQuickLinks();
+        closeModal();
+        showToast("바로가기가 저장되었습니다.");
+      };
+
+      openModal();
+    }
+
+    function deleteQuickLink(idx) {
+      appState.quickLinks.splice(idx, 1);
+      persistState();
+      renderQuickLinks();
+      showToast("바로가기가 삭제되었습니다.", "🗑️");
+    }
+
+    // Feed Cards Modal
+    function openAddFeedCardModal() {
+      openFeedCardModal(null);
+    }
+
+    function openEditFeedCardModal(idx) {
+      openFeedCardModal(idx);
+    }
+
+    function openFeedCardModal(editIdx = null) {
+      const isEdit = editIdx !== null;
+      const list = appState.cards[appState.activeTab] || [];
+      const item = isEdit ? list[editIdx] : { badge: "핵심 노트", title: "", content: "", link: "" };
+
+      document.getElementById("modal-title").textContent = isEdit ? "피드 카드 수정" : "새 피드 카드 추가";
+      document.getElementById("modal-body").innerHTML = `
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">분류 태그</label>
+          <input id="m-card-badge" type="text" value="${escapeHtml(item.badge)}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">제목</label>
+          <input id="m-card-title" type="text" value="${escapeHtml(item.title)}" placeholder="카드 제목을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">내용 (줄바꿈 지원)</label>
+          <textarea id="m-card-content" rows="4" placeholder="핵심 내용을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${escapeHtml(item.content)}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">참고 링크 (선택)</label>
+          <input id="m-card-link" type="url" value="${escapeHtml(item.link || "")}" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+      `;
+
+      document.getElementById("modal-save-btn").onclick = () => {
+        const badge = document.getElementById("m-card-badge").value.trim() || "메모";
+        const title = document.getElementById("m-card-title").value.trim();
+        const content = document.getElementById("m-card-content").value.trim();
+        const link = document.getElementById("m-card-link").value.trim();
+
+        if (!title || !content) {
+          showToast("제목과 내용을 입력해주세요.", "⚠️");
+          return;
+        }
+        if (!appState.cards[appState.activeTab]) appState.cards[appState.activeTab] = [];
+
+        if (isEdit) {
+          appState.cards[appState.activeTab][editIdx] = { ...item, badge, title, content, link };
+        } else {
+          appState.cards[appState.activeTab].unshift({
+            id: "c_" + Date.now(),
+            badge,
+            title,
+            content,
+            link
+          });
+        }
+        persistState();
+        renderFeedCards();
+        closeModal();
+        showToast("피드 카드가 저장되었습니다.");
+      };
+
+      openModal();
+    }
+
+    function deleteFeedCard(idx) {
+      appState.cards[appState.activeTab].splice(idx, 1);
+      persistState();
+      renderFeedCards();
+      showToast("카드가 삭제되었습니다.", "🗑️");
+    }
+
+    function openModal() {
+      const overlay = document.getElementById("modal-overlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById("modal-overlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // POMODORO FOCUS TIMER
+    // =========================================================================
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      document.getElementById("timer-display").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timer-start-btn");
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = "계속";
+      } else {
+        isTimerRunning = true;
+        btn.textContent = "일시정지";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            btn.textContent = "시작";
+            showToast("집중 세션이 완료되었습니다! 잠시 눈을 쉬어주세요.", "🎉");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(minutes) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerSeconds = minutes * 60;
+      document.getElementById("timer-start-btn").textContent = "시작";
+      document.getElementById("timer-mode-label").textContent =
+        minutes === 25 ? "딥워크 집중 모드 (25분)" : "짧은 휴식 모드 (5분)";
+      updateTimerDisplay();
+    }
+
+    // =========================================================================
+    // GITHUB SELF-UPGRADE EXPORT ENGINE (현재 상태를 품은 daumindex.html 다운로드)
+    // =========================================================================
+    function exportUpdatedHTML() {
+      // Ensure latest banner text is captured
+      const currentBanner = document.getElementById("top-banner-text").innerText.trim();
+      if (currentBanner) appState.bannerText = currentBanner;
+      persistState();
+
+      // Get full HTML source of current document
+      let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+      // Replace the DEFAULT_STATE block with the serialized current appState
+      const stateBlockRegex = /\/\/ \[INITIAL_STATE_START\][\s\S]*?\/\/ \[INITIAL_STATE_END\]/;
+      const updatedStateBlock = `// [INITIAL_STATE_START] -> Export 기능 실행 시 이 블록의 데이터가 최신 상태로 자동 갱신됩니다.\n    const DEFAULT_STATE = ${JSON.stringify(appState, null, 6)};\n    // [INITIAL_STATE_END]`;
+
+      if (stateBlockRegex.test(fullHtml)) {
+        fullHtml = fullHtml.replace(stateBlockRegex, updatedStateBlock);
+      }
+
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const downloadUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = downloadUrl;
+      a.download = "daumindex.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(downloadUrl);
+
+      showToast("daumindex.html 다운로드 완료! GitHub에 업로드하세요.", "🚀");
+    }
+
+    function resetAllDataToDefault() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderAll();
+      showToast("초기 설정 상태로 복원되었습니다.", "🔄");
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      updateTimerDisplay();
+    });
+  </script>
+</body>
 </html>
