@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>건태의 AI Portal - 나만의 집중 포털</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Pretendard & Noto Sans KR Webfonts -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
@@ -65,11 +64,11 @@
     <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 flex-1 min-w-[240px]">
         <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">MY FOCUS</span>
-        <div id="top-banner-text" contenteditable="false" onblur="saveTopBanner(this.innerText)" class="text-sm font-medium text-slate-700 truncate px-1.5 py-0.5 rounded transition-colors"></div>
+        <div id="top-banner-text" contenteditable="false" onblur="saveTopBanner(this.innerText)" class="text-sm font-medium text-slate-700 truncate px-1.5 py-0.5 rounded transition-colors">쇼츠·포털 알고리즘 대신 나만의 성장 피드 | 오늘도 한 걸음 더</div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400"></span>
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (16:49)</span>
         <button id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border hover:bg-slate-50 transition flex items-center gap-1.5 cursor-pointer bg-white text-slate-700 border-slate-300">
           <span>✏️</span>
           <span id="edit-btn-label">상단/피드 편집</span>
@@ -101,7 +100,7 @@
               <option value="github">GitHub</option>
               <option value="scholar">학술/논문</option>
             </select>
-            <input id="search-input" type="text" placeholder="목적 있는 검색어 입력 (엔터 시 새 탭으로 깔끔하게 검색)" class="w-full text-sm sm:text-base text-slate-800 placeholder-slate-400 bg-transparent focus:outline-none py-1" />
+            <input id="search-input" type="text" placeholder="목적 있는 검색어 입력 (엔터 시 새 탭으로 깔끔하게 검색)" class="w-full text-sm sm:text-base text-slate-800 placeholder-slate-400 bg-transparent focus:outline-none py-1">
             <button type="submit" aria-label="검색" class="ml-2 p-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition shrink-0 cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -195,11 +194,11 @@
             <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
               <span>✅</span> 오늘의 핵심 루틴 &amp; 할 일
             </h2>
-            <span id="todo-progress" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0/0</span>
+            <span id="todo-progress" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0/2</span>
           </div>
 
           <form onsubmit="addTodo(event)" class="flex gap-1.5 mb-3">
-            <input id="new-todo-input" type="text" placeholder="할 일 추가 (예: 안양천 7km 러닝)" class="flex-1 text-xs sm:text-sm rounded-xl border border-slate-200 px-3 py-2 focus:border-blue-500 focus:outline-none" />
+            <input id="new-todo-input" type="text" placeholder="할 일 추가 (예: 안양천 7km 러닝)" class="flex-1 text-xs sm:text-sm rounded-xl border border-slate-200 px-3 py-2 focus:border-blue-500 focus:outline-none">
             <button type="submit" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-blue-600 transition shrink-0 cursor-pointer">
               추가
             </button>
@@ -214,7 +213,7 @@
             <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
               <span>🌱</span> 오늘의 감사 &amp; 성취 기록
             </h2>
-            <span id="today-date-label" class="text-xs text-slate-400"></span>
+            <span id="today-date-label" class="text-xs text-slate-400">2026.12.07</span>
           </div>
           <p class="text-xs text-slate-500 mb-2.5">유튜브 쇼츠 대신 오늘 내가 해낸 작은 성취나 감사한 일을 적어보세요.</p>
           <textarea id="gratitude-input" rows="2" oninput="saveGratitude(this.value)" placeholder="예: 아침에 포털 뉴스 대신 영작 3문장과 푸시업을 완료했다." class="w-full rounded-xl border border-slate-200 bg-amber-50/40 p-2.5 text-xs sm:text-sm text-slate-800 focus:bg-white focus:border-amber-400 focus:outline-none transition"></textarea>
@@ -250,112 +249,180 @@
       "bannerText": "쇼츠·포털 알고리즘 대신 나만의 성장 피드 | 오늘도 한 걸음 더",
       "streak": 1,
       "activeTab": "engineering",
-      "scratchpad": "• 사면안정 검토 시 지하수위 조건(우기에 따른 포화도 변화) 및 KDS 11 90 00 기준 재확인\n• 주말 안양천~학의천 코스로 티티카카 P10HD 라이딩 25km 목표",
+      "scratchpad": "• 제슨황 섹스는 했지만 사랑은 안니다. \"남자로서 이해한다..\"\n• 한준후 후보자의 학력 의혹 \"헛.. 실력이냐 인성이냐\"\n- AI and Quantum computing이 암호화를 무력화 할 수도 있다. \"그정도면 지구 모든 시스템은 어떻게 되는거지\"\n",
       "gratitude": "무의식적으로 포털 메인에 들어가는 습관을 멈추고 나만의 대시보드를 구축했다.",
       "quickLinks": [
-        { "id": "ql1", "title": "(주) 이산", "url": "https://ep.isaneng.co.kr/default_ISAN.aspx", "icon": "🏗️" },
-        { "id": "ql4", "title": "건태 데일리(2)", "url": "https://pargeuntae.github.io/Soil/", "icon": "📚" },
-        { "id": "ql7", "title": "Google 캘린더", "url": "https://calendar.google.com/", "icon": "📅" },
-        { "id": "ql2", "title": "카카오 지도", "url": "https://map.kakao.com/", "icon": "🗺️" },
-        { "id": "ql3", "title": "GitHub", "url": "https://github.com/", "icon": "🐙" },
-        { "id": "ql5", "title": "안양 날씨", "url": "https://weather.naver.com/", "icon": "🌤️" },
-        { "id": "ql6", "title": "마을버스 5-1", "url": "https://www.gbis.go.kr/gbis2014/schBus.action?cmd=mainSearchText&gubun=busInfo&searchText=5-1&routeId=241250001", "icon": "🦁" },
-        { "id": "ql8", "title": "Gemini AI", "url": "https://gemini.google.com/", "icon": "✨" }
+            {
+                  "id": "ql1",
+                  "title": "(주) 이산",
+                  "url": "https://ep.isaneng.co.kr/default_ISAN.aspx",
+                  "icon": "🏗️"
+            },
+            {
+                  "id": "ql4",
+                  "title": "건태 데일리(2)",
+                  "url": "https://pargeuntae.github.io/Soil/",
+                  "icon": "📚"
+            },
+            {
+                  "id": "ql7",
+                  "title": "Google 캘린더",
+                  "url": "https://calendar.google.com/",
+                  "icon": "📅"
+            },
+            {
+                  "id": "ql2",
+                  "title": "카카오 지도",
+                  "url": "https://map.kakao.com/",
+                  "icon": "🗺️"
+            },
+            {
+                  "id": "ql3",
+                  "title": "GitHub",
+                  "url": "https://github.com/",
+                  "icon": "🐙"
+            },
+            {
+                  "id": "ql5",
+                  "title": "안양 날씨",
+                  "url": "https://weather.naver.com/",
+                  "icon": "🌤️"
+            },
+            {
+                  "id": "ql6",
+                  "title": "마을버스 5-1",
+                  "url": "https://www.gbis.go.kr/gbis2014/schBus.action?cmd=mainSearchText&gubun=busInfo&searchText=5-1&routeId=241250001",
+                  "icon": "🦁"
+            },
+            {
+                  "id": "ql8",
+                  "title": "Gemini AI",
+                  "url": "https://gemini.google.com/",
+                  "icon": "✨"
+            }
       ],
       "tabs": [
-        { "id": "engineering", "label": "실무·지반공학", "icon": "📐" },
-        { "id": "language", "label": "영자신문·어학", "icon": "🌍" },
-        { "id": "fitness", "label": "러닝·라이딩·골프", "icon": "🚴" },
-        { "id": "lifestyle", "label": "독서·반려식물·요리", "icon": "🌿" },
-        { "id": "sports", "label": "스포츠·문화", "icon": "⚾" }
+            {
+                  "id": "engineering",
+                  "label": "실무·지반공학",
+                  "icon": "📐"
+            },
+            {
+                  "id": "language",
+                  "label": "영자신문·어학",
+                  "icon": "🌍"
+            },
+            {
+                  "id": "fitness",
+                  "label": "러닝·라이딩·골프",
+                  "icon": "🚴"
+            },
+            {
+                  "id": "lifestyle",
+                  "label": "독서·반려식물·요리",
+                  "icon": "🌿"
+            },
+            {
+                  "id": "sports",
+                  "label": "스포츠·문화",
+                  "icon": "⚾"
+            }
       ],
       "cards": {
-        "engineering": [
-          {
-            "id": "c_eng1",
-            "badge": "NEWS",
-            "title": "에이젼트 믿지 말고 울타리를 믿어",
-            "content": "• 프런티어 엔지니어링",
-            "link": "https://v.daum.net/v/20261202093656154"
-          },
-          {
-            "id": "c_eng2",
-            "badge": "해석 실무 노트",
-            "title": "Slope/W · GeoStudio & 지반정수 산정 메모",
-            "content": "• N치 기반 내부마찰각(φ) 추정 시 심도 및 유효상재압 보정 여부 확인\n• 점성토 비배수전단강도(cu)와 압밀시험 결과 비교 검토",
-            "link": ""
-          }
-        ],
-        "language": [
-          {
-            "id": "c_lang1",
-            "badge": "토목·지반 영단어",
-            "title": "오늘의 전공 영어 핵심 표현",
-            "content": "• Factor of Safety (안전율) / Pore Water Pressure (간극수압)\n• Shear Strength Parameters (전단강도정수) / Slope Stability Analysis (사면안정해석)",
-            "link": "https://en.dict.naver.com/"
-          },
-          {
-            "id": "c_lang2",
-            "badge": "다국어 한 줄",
-            "title": "일본어 · 중국어 · 스페인어 인사 & 여행 표현",
-            "content": "• [일] 今日も一歩ずつ前に進みましょう。(오늘도 한 걸음씩 앞으로 나아갑시다)\n• [서] Poco a poco se va lejos. (조금씩 가다 보면 멀리 간다)",
-            "link": ""
-          }
-        ],
-        "fitness": [
-          {
-            "id": "c_fit1",
-            "badge": "러닝 & 트레드밀",
-            "title": "안양중앙공원·안양천 6~10km / 인클라인 루틴",
-            "content": "• 야외 러닝: 케이던스 175~180 유지, 호흡 리듬 일정하게\n• 실내 헬스: 트레드밀 경사도(Incline) 25 유산소 + 푸시업 3세트",
-            "link": ""
-          },
-          {
-            "id": "c_fit2",
-            "badge": "라이딩 & 골프",
-            "title": "티티카카 P10HD 미니벨로 & 골프 연습 메모",
-            "content": "• 라이딩 전 타이어 공기압 및 폴딩 경첩 잠금 상태 확인\n• 골프: 백스윙 탑에서 힘 빼기, 10m 이내 퍼팅 거리감 집중 훈련",
-            "link": ""
-          }
-        ],
-        "lifestyle": [
-          {
-            "id": "c_life1",
-            "badge": "반려식물 케어",
-            "title": "동양란 · 녹보수 · 보리녹차 나무 관리 일지",
-            "content": "• 동양란: 통풍 중요, 겉흙이 완전히 마른 뒤 오전 중 관수\n• 녹보수 & 보리녹차 나무: 직사광선 피한 밝은 간접광 유지 및 잎 분무",
-            "link": ""
-          },
-          {
-            "id": "c_life2",
-            "badge": "호계도서관 & 홈쿠킹",
-            "title": "이번 주 대출 도서 & 건강한 집밥 레시피",
-            "content": "• 호계도서관 희망도서 및 인문·과학 신간 대출 목록 확인\n• 주말 집밥: 저염식 단백질 위주 한 끼 레시피 정리",
-            "link": "https://lib.anyang.go.kr/hogye/index.do"
-          }
-        ],
-        "sports": [
-          {
-            "id": "c_spo1",
-            "badge": "프로야구 & 해외축구",
-            "title": "삼성 라이온즈 · 이정후(SF) · 코리안리거",
-            "content": "• 삼성 라이온즈 경기 일정 및 주요 선발 로테이션 체크\n• 이정후, 손흥민, 이강인, 김민재 경기 하이라이트만 깔끔하게 확인",
-            "link": "https://sports.news.naver.com/"
-          },
-          {
-            "id": "c_spo2",
-            "badge": "골프 투어 & 영화",
-            "title": "PGA / KLPGA 주요 대회 & 추천 영화 목록",
-            "content": "• 주말 PGA 및 KLPGA 파이널 라운드 리더보드 확인\n• 쇼츠 대신 주말에 몰입해서 볼 명작 영화 1편 선정하기",
-            "link": ""
-          }
-        ]
+            "engineering": [
+                  {
+                        "id": "c_eng1",
+                        "badge": "NEWS",
+                        "title": "형산강 T/K",
+                        "content": "• 1월 현장설명회(황종훈 상무) \n• 교량재가설 1개소, 기초보강, 보축, 신축\n• 연약지반(유찰가능성 높아)",
+                        "link": "https://m.dnews.co.kr/m_home/view.jsp?idxno=202611171117300240430"
+                  },
+                  {
+                        "id": "c_eng2",
+                        "badge": "해석 실무 노트",
+                        "title": "선금지급 청",
+                        "content": "• N치 기반 내부마찰각(φ) 추정 시 심도 및 유효상재압 보정 여부 확인\n• 점성토 비배수전단강도(cu)와 압밀시험 결과 비교 검토",
+                        "link": "https://petitions.assembly.go.kr/proceed/onGoingAll/5F0E63CD08635705E064ECE7A7064E8B"
+                  }
+            ],
+            "language": [
+                  {
+                        "id": "c_lang1",
+                        "badge": "토목·지반 영단어",
+                        "title": "오늘의 전공 영어 핵심 표현",
+                        "content": "• Factor of Safety (안전율) / Pore Water Pressure (간극수압)\n• Shear Strength Parameters (전단강도정수) / Slope Stability Analysis (사면안정해석)",
+                        "link": "https://en.dict.naver.com/"
+                  },
+                  {
+                        "id": "c_lang2",
+                        "badge": "다국어 한 줄",
+                        "title": "일본어 · 중국어 · 스페인어 인사 & 여행 표현",
+                        "content": "• [일] 今日も一歩ずつ前に進みましょう。(오늘도 한 걸음씩 앞으로 나아갑시다)\n• [서] Poco a poco se va lejos. (조금씩 가다 보면 멀리 간다)",
+                        "link": ""
+                  }
+            ],
+            "fitness": [
+                  {
+                        "id": "c_fit1",
+                        "badge": "러닝 & 트레드밀",
+                        "title": "안양중앙공원·안양천 6~10km / 인클라인 루틴",
+                        "content": "• 야외 러닝: 케이던스 175~180 유지, 호흡 리듬 일정하게\n• 실내 헬스: 트레드밀 경사도(Incline) 25 유산소 + 푸시업 3세트",
+                        "link": ""
+                  },
+                  {
+                        "id": "c_fit2",
+                        "badge": "라이딩 & 골프",
+                        "title": "티티카카 P10HD 미니벨로 & 골프 연습 메모",
+                        "content": "• 라이딩 전 타이어 공기압 및 폴딩 경첩 잠금 상태 확인\n• 골프: 백스윙 탑에서 힘 빼기, 10m 이내 퍼팅 거리감 집중 훈련",
+                        "link": ""
+                  }
+            ],
+            "lifestyle": [
+                  {
+                        "id": "c_life1",
+                        "badge": "반려식물 케어",
+                        "title": "동양란 · 녹보수 · 보리녹차 나무 관리 일지",
+                        "content": "• 동양란: 통풍 중요, 겉흙이 완전히 마른 뒤 오전 중 관수\n• 녹보수 & 보리녹차 나무: 직사광선 피한 밝은 간접광 유지 및 잎 분무",
+                        "link": ""
+                  },
+                  {
+                        "id": "c_life2",
+                        "badge": "호계도서관 & 홈쿠킹",
+                        "title": "이번 주 대출 도서 & 건강한 집밥 레시피",
+                        "content": "• 호계도서관 희망도서 및 인문·과학 신간 대출 목록 확인\n• 주말 집밥: 저염식 단백질 위주 한 끼 레시피 정리",
+                        "link": "https://lib.anyang.go.kr/hogye/index.do"
+                  }
+            ],
+            "sports": [
+                  {
+                        "id": "c_spo1",
+                        "badge": "프로야구 & 해외축구",
+                        "title": "삼성 라이온즈 · 이정후(SF) · 코리안리거",
+                        "content": "• 삼성 라이온즈 경기 일정 및 주요 선발 로테이션 체크\n• 이정후, 손흥민, 이강인, 김민재 경기 하이라이트만 깔끔하게 확인",
+                        "link": "https://sports.news.naver.com/"
+                  },
+                  {
+                        "id": "c_spo2",
+                        "badge": "골프 투어 & 영화",
+                        "title": "PGA / KLPGA 주요 대회 & 추천 영화 목록",
+                        "content": "• 주말 PGA 및 KLPGA 파이널 라운드 리더보드 확인\n• 쇼츠 대신 주말에 몰입해서 볼 명작 영화 1편 선정하기",
+                        "link": ""
+                  }
+            ]
       },
       "todos": [
-        { "id": "t_1796172237104", "text": "AI 세미나", "done": false },
-        { "id": "t_1796172209958", "text": "돈찾아오기", "done": false }
+            {
+                  "id": "t_1796172237104",
+                  "text": "AI 세미나",
+                  "done": false
+            },
+            {
+                  "id": "t_1796172209958",
+                  "text": "돈찾아오기",
+                  "done": false
+            }
       ]
-    };
+};
     // [INITIAL_STATE_END]
 
     const STORAGE_KEY = "my_daum_ai_portal_v1";
@@ -933,5 +1000,5 @@
       updateTimerDisplay();
     });
   </script>
-</body>
-</html>
+
+</body></html>
