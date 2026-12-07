@@ -2,7 +2,7 @@
 <html lang="ko"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>건태의 AI Portal - 나만의 집중 포털</title>
+  <title>토질부 AI Portal - 나만의 집중 포털</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Pretendard & Noto Sans KR Webfonts -->
@@ -81,12 +81,12 @@
     </div>
   </header>
 
-  <!-- 2. DAUM-STYLE HERO SEARCH & EDITABLE QUICK-LINK BAR -->
+  <!-- 2. HERO SEARCH & EDITABLE QUICK-LINK BAR -->
   <section class="bg-white border-b border-slate-200 pt-7 pb-6">
     <div class="max-w-4xl mx-auto px-4">
       <div class="flex flex-col md:flex-row items-center gap-4">
-        <a href="#top" onclick="resetToDefaultTab()" class="flex items-baseline gap-1 select-none shrink-0 group">
-          <span class="text-3xl font-black tracking-tight bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">Daum</span>
+        <a href="#top" onclick="resetToDefaultTab()" class="flex items-baseline gap-1.5 select-none shrink-0 group">
+          <span class="text-3xl font-black tracking-tight bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">토질부</span>
           <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-slate-900 text-white group-hover:bg-blue-600 transition">MY AI</span>
         </a>
 
@@ -137,7 +137,7 @@
             </button>
           </div>
 
-          <div id="tab-subtool-area" class="p-4 bg-gradient-to-r from-blue-50/60 to-indigo-50/40 border-b border-slate-100"></div>
+          <div id="tab-subtool-area" class="p-4 bg-gradient-to-r from-blue-50/60 to-indigo-50/40 border-b border-slate-100 hidden"></div>
           <div id="feed-cards-container" class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
@@ -237,7 +237,7 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
-      <span>My Personalized Daum-Style AI Portal (index.html)</span>
+      <span>My Personalized Geotech Dept. AI Portal (index.html)</span>
       <span>No Shorts · Deep Work · Continuous Upgrade via GitHub</span>
     </div>
   </footer>
@@ -339,10 +339,52 @@
                   },
                   {
                         "id": "c_eng2",
-                        "badge": "해석 실무 노트",
+                        "badge": "NEWS",
                         "title": "선금지급 청",
                         "content": "• N치 기반 내부마찰각(φ) 추정 시 심도 및 유효상재압 보정 여부 확인\n• 점성토 비배수전단강도(cu)와 압밀시험 결과 비교 검토",
                         "link": "https://petitions.assembly.go.kr/proceed/onGoingAll/5F0E63CD08635705E064ECE7A7064E8B"
+                  },
+                  {
+                        "id": "c_eng3",
+                        "badge": "NEWS",
+                        "title": "NEWS 3 (제목 입력)",
+                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
+                        "link": ""
+                  },
+                  {
+                        "id": "c_eng4",
+                        "badge": "NEWS",
+                        "title": "NEWS 4 (제목 입력)",
+                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
+                        "link": ""
+                  },
+                  {
+                        "id": "c_eng5",
+                        "badge": "NEWS",
+                        "title": "NEWS 5 (제목 입력)",
+                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
+                        "link": ""
+                  },
+                  {
+                        "id": "c_eng6",
+                        "badge": "NEWS",
+                        "title": "NEWS 6 (제목 입력)",
+                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
+                        "link": ""
+                  },
+                  {
+                        "id": "c_eng7",
+                        "badge": "NEWS",
+                        "title": "NEWS 7 (제목 입력)",
+                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
+                        "link": ""
+                  },
+                  {
+                        "id": "c_eng8",
+                        "badge": "NEWS",
+                        "title": "NEWS 8 (제목 입력)",
+                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
+                        "link": ""
                   }
             ],
             "language": [
@@ -434,7 +476,6 @@
     let timerInterval = null;
     let isTimerRunning = false;
 
-    // VS Code에서 DEFAULT_STATE 코드를 직접 수정하면 브라우저 옛날 캐시 대신 새 코드를 즉시 반영
     function loadState() {
       const currentDefaultStr = JSON.stringify(DEFAULT_STATE);
       try {
@@ -545,23 +586,14 @@
       const tab = appState.activeTab;
 
       if (tab === "engineering") {
-        box.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="text-xs font-extrabold text-blue-700">⚡ 토질·기초 간이 주동토압계수(Ka) 계산기</span>
-              <p class="text-[11px] text-slate-500">Rankine 공식 Ka = tan²(45° - φ/2) 즉시 산출</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <label class="text-xs font-semibold text-slate-700">내부마찰각 φ(°):</label>
-              <input id="phi-input" type="number" value="30" min="0" max="50" oninput="calcKa()"
-                     class="w-16 px-2 py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white text-center" />
-              <span class="text-xs font-bold text-slate-800 bg-white px-2.5 py-1 rounded-lg border border-blue-200">
-                Ka = <span id="ka-result" class="text-blue-700">0.333</span>
-              </span>
-            </div>
-          </div>
-        `;
-      } else if (tab === "language") {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      box.classList.remove("hidden");
+
+      if (tab === "language") {
         box.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -606,13 +638,6 @@
       }
     }
 
-    function calcKa() {
-      const phi = parseFloat(document.getElementById("phi-input").value) || 0;
-      const rad = ((45 - phi / 2) * Math.PI) / 180;
-      const ka = Math.pow(Math.tan(rad), 2);
-      document.getElementById("ka-result").textContent = ka.toFixed(3);
-    }
-
     function renderFeedCards() {
       const container = document.getElementById("feed-cards-container");
       const list = appState.cards[appState.activeTab] || [];
@@ -630,7 +655,7 @@
         <article class="rounded-2xl border border-slate-200 bg-white p-4 hover:shadow-md transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">${escapeHtml(card.badge || "메모")}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">${escapeHtml(card.badge || "NEWS")}</span>
               <div class="flex items-center gap-1">
                 <button onclick="openEditFeedCardModal(${idx})" title="카드 수정"
                         class="text-xs text-slate-400 hover:text-blue-600 px-1.5 py-0.5 rounded cursor-pointer">수정</button>
@@ -830,7 +855,7 @@
     function openFeedCardModal(editIdx = null) {
       const isEdit = editIdx !== null;
       const list = appState.cards[appState.activeTab] || [];
-      const item = isEdit ? list[editIdx] : { badge: "핵심 노트", title: "", content: "", link: "" };
+      const item = isEdit ? list[editIdx] : { badge: "NEWS", title: "", content: "", link: "" };
 
       document.getElementById("modal-title").textContent = isEdit ? "피드 카드 수정" : "새 피드 카드 추가";
       document.getElementById("modal-body").innerHTML = `
@@ -853,7 +878,7 @@
       `;
 
       document.getElementById("modal-save-btn").onclick = () => {
-        const badge = document.getElementById("m-card-badge").value.trim() || "메모";
+        const badge = document.getElementById("m-card-badge").value.trim() || "NEWS";
         const title = document.getElementById("m-card-title").value.trim();
         const content = document.getElementById("m-card-content").value.trim();
         const link = document.getElementById("m-card-link").value.trim();
@@ -948,7 +973,6 @@
       if (currentBanner) appState.bannerText = currentBanner;
       persistState();
 
-      // 동적 렌더링 영역을 비운 깨끗한 상태로 내보내기
       const clone = document.documentElement.cloneNode(true);
       clone.querySelectorAll("style").forEach((s, i) => { if (i > 0) s.remove(); });
       ["quick-links-container", "feed-tabs", "tab-subtool-area", "feed-cards-container", "todo-list"].forEach(id => {
