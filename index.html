@@ -54,8 +54,8 @@
 
   <!-- Toast Notification Banner -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 hidden">
-    <span id="toast-icon">🚀</span>
-    <span id="toast-msg">깨끗한 index.html 다운로드 완료!</span>
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">피드 카드가 저장되었습니다.</span>
   </div>
 
   <!-- Custom Modal -->
@@ -72,7 +72,7 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">제목</label>
-          <input id="m-card-title" type="text" value="NEWS 3 (제목 입력)" placeholder="카드 제목을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <input id="m-card-title" type="text" value="1216(수) : AI BIM 보직자 기술세미나(전산부)" placeholder="카드 제목을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">내용 (줄바꿈 지원)</label>
@@ -99,7 +99,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (11:09)</span>
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (15:06)</span>
         <button id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border hover:bg-slate-50 transition flex items-center gap-1.5 cursor-pointer bg-white text-slate-700 border-slate-300">
           <span>✏️</span>
           <span id="edit-btn-label">상단/피드 편집</span>
@@ -362,11 +362,18 @@
       "cards": {
             "engineering": [
                   {
+                        "id": "c_eng5",
+                        "badge": "NEWS",
+                        "title": "1216(수) : AI BIM 보직자 기술세미나(전산부)",
+                        "content": "• 5분 발표(구조, 토질, 도로)",
+                        "link": ""
+                  },
+                  {
                         "id": "c_eng2",
                         "badge": "NEWS",
                         "title": "1208(화) : 건화 AI세미나 참석",
                         "content": "• 전기탁, 박인범, 김준기",
-                        "link": "https://petitions.assembly.go.kr/proceed/onGoingAll/5F0E63CD08635705E064ECE7A7064E8B"
+                        "link": "https://pargeuntae.github.io/Project-Division/2026년 송년회.png"
                   },
                   {
                         "id": "c_eng3",
@@ -385,16 +392,9 @@
                   {
                         "id": "c_eng4",
                         "badge": "NEWS",
-                        "title": "NEWS 4 (제목 입력)",
-                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
-                        "link": ""
-                  },
-                  {
-                        "id": "c_eng5",
-                        "badge": "NEWS",
-                        "title": "NEWS 5 (제목 입력)",
-                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
-                        "link": ""
+                        "title": "구조조정 및 수주",
+                        "content": "• 수자원부 팀당 1명으로 구조조정 소문남\n• 수자원부 라오스 41억 수주(90%이산)",
+                        "link": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=201608180941478410867"
                   },
                   {
                         "id": "c_eng6",
