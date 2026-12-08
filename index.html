@@ -62,7 +62,7 @@
   <div id="modal-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 items-center justify-center p-4 hidden">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex justify-between items-center mb-4">
-        <h3 id="modal-title" class="text-lg font-bold text-slate-900">피드 카드 수정</h3>
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">수정</h3>
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
       <div id="modal-body" class="space-y-4"></div>
@@ -82,7 +82,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (17:45)</span>
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨</span>
         <button id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border hover:bg-slate-50 transition flex items-center gap-1.5 cursor-pointer bg-white text-slate-700 border-slate-300">
           <span>✏️</span>
           <span id="edit-btn-label">상단/피드 편집</span>
@@ -179,10 +179,12 @@
               <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">🏗️ (주)이산 전자결재</h2>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openIsanApprovalPopup()" title="작은 팝업창으로 결재함 열기" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
+              <button onclick="openIsanApprovalPopup()" title="작은 팝업창으로 결재함 열기"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
                 팝업 열기
               </button>
-              <a href="https://ep.isaneng.co.kr/s_index_ISAN.aspx?linkurl=" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
+              <a href="https://ep.isaneng.co.kr/s_index_ISAN.aspx?linkurl=" target="_blank" rel="noopener noreferrer"
+                 class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
                 그룹웨어 접속 ↗
               </a>
             </div>
@@ -192,15 +194,56 @@
             사내 그룹웨어 보안 정책상 외부 페이지 직접 로드는 차단되므로, 버튼으로 결재창을 바로 열거나 아래에 결재 대기 안건을 메모해 관리하세요.
           </p>
 
-          <!-- 수동 결재 대기 메모 입력 -->
           <form onsubmit="addApprovalItem(event)" class="flex gap-1.5 mb-2.5">
-            <input id="new-approval-input" type="text" placeholder="결재 대기 안건 메모 (예: 형산강 T/K 기안)" class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-blue-500 focus:outline-none">
-            <button type="submit" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition shrink-0 cursor-pointer">
+            <input id="new-approval-input" type="text" placeholder="결재 대기 안건 메모 (예: 형산강 T/K 기안)"
+                   class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-blue-500 focus:outline-none">
+            <button type="submit"
+                    class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition shrink-0 cursor-pointer">
               추가
             </button>
           </form>
 
           <ul id="approval-list" class="space-y-1.5 max-h-40 overflow-y-auto card-scroll pr-1"></ul>
+        </div>
+
+        <!-- Widget 1-2: 입찰 및 낙찰 (나라장터 모니터링) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="bid-header-dot" class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+              <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">📢 입찰 및 낙찰</h2>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openBidApiSettingModal()" title="Apps Script 웹 앱 URL 설정"
+                      class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
+                ⚙️
+              </button>
+              <button onclick="runDailyBidCheck(true)" title="나라장터 개찰결과 실시간 점검 실행"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
+                일일 점검
+              </button>
+              <a href="https://www.g2b.go.kr/" target="_blank" rel="noopener noreferrer"
+                 class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
+                나라장터 ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-2.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+            <span>하루 1회 자동 비교 · 뱃지 클릭 시 상태 전환</span>
+            <span id="bid-last-check-label" class="font-semibold text-blue-600">점검 완료</span>
+          </div>
+
+          <form onsubmit="addBidKeyword(event)" class="flex gap-1.5 mb-2.5">
+            <input id="new-bid-input" type="text" placeholder="공고 키워드 입력 (예: 치산지구)"
+                   class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-blue-500 focus:outline-none">
+            <button type="submit"
+                    class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition shrink-0 cursor-pointer">
+              등록
+            </button>
+          </form>
+
+          <ul id="bid-list" class="space-y-2 max-h-56 overflow-y-auto card-scroll pr-1"></ul>
         </div>
 
         <!-- Widget 2: Today's Routine & To-Do Checklist -->
@@ -267,6 +310,16 @@
       "scratchpad": "• 제슨황 섹스는 했지만 사랑은 안니다. \"남자로서 이해한다..\"\n• 한준후 후보자의 학력 의혹 \"헛.. 실력이냐 인성이냐\"\n- AI and Quantum computing이 암호화를 무력화 할 수도 있다. \"그정도면 지구 모든 시스템은 어떻게 되는거지\"\n",
       "gratitude": "무의식적으로 포털 메인에 들어가는 습관을 멈추고 나만의 대시보드를 구축했다.",
       "approvals": [],
+      "bidApiUrl": "https://script.google.com/macros/s/AKfycbxaN8dR6kbLmTdt-zHft-3OQguM619kEuK4oEAHFNyZNRiuX0FMvO3sXEeLHElQw544/exec",
+      "bids": [
+            {
+                  "id": "bid_1",
+                  "keyword": "치산지구",
+                  "status": "none",
+                  "lastChecked": "",
+                  "summary": ""
+            }
+      ],
       "quickLinks": [
             {
                   "id": "ql1",
@@ -357,7 +410,7 @@
                         "id": "c_eng3",
                         "badge": "NEWS",
                         "title": "1208(화) : 중랑천 3자제안(차봉근)",
-                        "content": "• 제3자 보완설계\n• 매주 화요일 회의참석(공사비 절감)",
+                        "content": "• 성과품 품질관리",
                         "link": ""
                   },
                   {
@@ -581,6 +634,7 @@
     const HASH_KEY = "my_daum_ai_portal_default_hash";
     let appState = loadState();
     let isEditMode = false;
+    let _bidSyncedOnce = false;
 
     function loadState() {
       const currentDefaultStr = JSON.stringify(DEFAULT_STATE);
@@ -622,7 +676,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add("hidden");
-      }, 2800);
+      }, 3200);
     }
 
     function renderAll() {
@@ -644,6 +698,8 @@
       renderFeedCards();
       renderTodos();
       renderApprovals();
+      renderBids();
+      syncBidsFromServer();
     }
 
     function renderQuickLinks() {
@@ -733,7 +789,6 @@
       const list = appState.cards[appState.activeTab] || [];
       const isAiTab = appState.activeTab === "language";
 
-      // 모두의 AI 탭은 한 줄에 6개 버튼 그리드, 나머지 탭은 2열 카드 그리드
       if (isAiTab) {
         container.className = "p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5";
       } else {
@@ -761,7 +816,6 @@
             <div class="relative group">
               <a ${hrefAttr}
                  class="h-[146px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50/90 hover:border-blue-400 hover:shadow-md transition p-2.5 flex flex-col justify-between text-center">
-                <!-- 상단: 아이콘 + 해외/국내 뱃지 & 서비스명 -->
                 <div class="flex items-center gap-2 text-left">
                   <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">
                     ${escapeHtml(card.icon || "🤖")}
@@ -776,18 +830,15 @@
                   </div>
                 </div>
 
-                <!-- 중단: 파란색 핵심 한 줄 설명 -->
                 <div class="text-[11px] font-bold text-blue-600 truncate px-0.5 mt-1">
                   ${escapeHtml(card.subtitle || "AI 어시스턴트")}
                 </div>
 
-                <!-- 하단: 해시태그 설명 -->
                 <p class="text-[10px] text-slate-500 leading-snug line-clamp-2 break-keep">
                   ${escapeHtml(card.content)}
                 </p>
               </a>
 
-              <!-- 마우스 오버 시 수정/삭제 미니 버튼 -->
               <div class="absolute -top-1.5 -right-1.5 hidden group-hover:flex items-center gap-0.5 bg-white border border-slate-200 rounded-lg shadow-sm px-1 py-0.5 z-10">
                 <button onclick="openEditFeedCardModal(${idx})" title="수정"
                         class="text-[10px] text-slate-500 hover:text-blue-600 px-1 cursor-pointer">✎</button>
@@ -855,6 +906,7 @@
       renderFeedCards();
     }
 
+    // ===== (주)이산 전자결재 함수 =====
     function openIsanApprovalPopup() {
       const url = "https://ep.isaneng.co.kr/s_index_ISAN.aspx?linkurl=";
       window.open(url, "isan_ep_popup", "width=1100,height=800,scrollbars=yes,resizable=yes");
@@ -912,6 +964,236 @@
       renderApprovals();
     }
 
+    // ===== 입찰 및 낙찰 (나라장터 자동감시) 함수 =====
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function openBidApiSettingModal() {
+      document.getElementById("modal-title").textContent = "나라장터 자동감시 (Apps Script URL) 설정";
+      document.getElementById("modal-body").innerHTML = `
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Google Apps Script 배포 후 발급받은 <b>웹 앱 URL</b>을 입력하면 개찰완료 여부 및 (주)이산 투찰순위가 자동 동기화됩니다.
+        </p>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Apps Script 웹 앱 URL</label>
+          <input id="m-bid-api-url" type="url" value="${escapeHtml(appState.bidApiUrl || "")}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+      `;
+      document.getElementById("modal-save-btn").onclick = () => {
+        appState.bidApiUrl = document.getElementById("m-bid-api-url").value.trim();
+        persistState();
+        closeModal();
+        if (appState.bidApiUrl) {
+          syncBidsFromServer(true);
+        } else {
+          showToast("수동 점검 모드로 설정되었습니다.", "ℹ️");
+        }
+      };
+      openModal();
+    }
+
+    async function syncBidsFromServer(forceCheck = false) {
+      const apiUrl = appState.bidApiUrl;
+      if (!apiUrl || !apiUrl.startsWith("http")) return;
+      if (_bidSyncedOnce && !forceCheck) return;
+      _bidSyncedOnce = true;
+
+      try {
+        const reqUrl = forceCheck ? `${apiUrl}?action=check` : `${apiUrl}?action=list`;
+        const res = await fetch(reqUrl);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.bids)) {
+          appState.bids = data.bids.map((b, i) => ({
+            id: "bid_" + i,
+            keyword: b.keyword,
+            status: b.status || "none",
+            lastChecked: b.lastChecked || getTodayDateStr(),
+            summary: b.summary || ""
+          }));
+          persistState();
+          renderBids();
+          if (forceCheck) {
+            showToast("나라장터 개찰결과 실시간 동기화 완료!", "✅");
+          }
+        }
+      } catch (e) {
+        console.error("G2B Sync Error:", e);
+        if (forceCheck) {
+          showToast("서버 연결 실패: Apps Script 배포 권한(모든 사용자)을 확인하세요.", "⚠️");
+        }
+      }
+    }
+
+    function runDailyBidCheck(manualTrigger = false) {
+      if (appState.bidApiUrl && appState.bidApiUrl.startsWith("http")) {
+        syncBidsFromServer(true);
+        return;
+      }
+      if (!appState.bids) appState.bids = [];
+      const todayStr = getTodayDateStr();
+      appState.bids.forEach(item => {
+        item.lastChecked = todayStr;
+        if (item.status !== "opened") item.status = "none";
+      });
+      persistState();
+      renderBids();
+
+      if (manualTrigger) {
+        if (appState.bids[0] && navigator.clipboard) {
+          navigator.clipboard.writeText(appState.bids[0].keyword).catch(() => {});
+        }
+        window.open("https://www.g2b.go.kr/", "_blank", "noopener,noreferrer");
+        showToast("일일 점검 완료! 첫 번째 키워드가 복사되었습니다. 나라장터에서 Ctrl+V로 조회하세요.", "📢");
+      }
+    }
+
+    function openG2BWithKeyword(idx) {
+      const item = appState.bids[idx];
+      if (!item) return;
+      item.lastChecked = getTodayDateStr();
+      persistState();
+      renderBids();
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(item.keyword).catch(() => {});
+      }
+      window.open("https://www.g2b.go.kr/", "_blank", "noopener,noreferrer");
+      showToast(`'${item.keyword}' 복사 완료! 나라장터 검색창에 Ctrl+V로 확인하세요.`, "🔍");
+    }
+
+    function toggleBidStatus(idx) {
+      const item = appState.bids[idx];
+      if (!item) return;
+      item.status = item.status === "opened" ? "none" : "opened";
+      item.lastChecked = getTodayDateStr();
+      persistState();
+      renderBids();
+      if (item.status === "opened") {
+        showToast(`'${item.keyword}' 상태가 [개찰완료]로 변경되었습니다.`, "🔴");
+      } else {
+        showToast(`'${item.keyword}' 상태가 [진행사항 없음]으로 변경되었습니다.`, "🔵");
+      }
+    }
+
+    function addBidKeyword(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-bid-input");
+      const keyword = input.value.trim();
+      if (!keyword) return;
+      if (!appState.bids) appState.bids = [];
+
+      appState.bids.unshift({
+        id: "bid_" + Date.now(),
+        keyword,
+        status: "none",
+        lastChecked: getTodayDateStr(),
+        summary: ""
+      });
+      input.value = "";
+      persistState();
+      renderBids();
+
+      if (appState.bidApiUrl && appState.bidApiUrl.startsWith("http")) {
+        fetch(`${appState.bidApiUrl}?action=add&keyword=${encodeURIComponent(keyword)}`)
+          .then(() => syncBidsFromServer(true))
+          .catch(() => {});
+      }
+      showToast(`'${keyword}' 입찰 감시 키워드가 등록되었습니다.`, "📢");
+    }
+
+    function deleteBidKeyword(idx) {
+      const target = appState.bids[idx];
+      appState.bids.splice(idx, 1);
+      persistState();
+      renderBids();
+      if (target && appState.bidApiUrl && appState.bidApiUrl.startsWith("http")) {
+        fetch(`${appState.bidApiUrl}?action=delete&keyword=${encodeURIComponent(target.keyword)}`).catch(() => {});
+      }
+    }
+
+    function renderBids() {
+      const listEl = document.getElementById("bid-list");
+      const labelEl = document.getElementById("bid-last-check-label");
+      const dotEl = document.getElementById("bid-header-dot");
+      if (!listEl) return;
+
+      const todayStr = getTodayDateStr();
+      if (!appState.bids) appState.bids = [];
+
+      let autoChanged = false;
+      appState.bids.forEach(item => {
+        if (item.lastChecked !== todayStr) {
+          item.lastChecked = todayStr;
+          if (item.status !== "opened") item.status = "none";
+          autoChanged = true;
+        }
+      });
+      if (autoChanged) persistState();
+
+      const hasOpened = appState.bids.some(b => b.status === "opened");
+      if (dotEl) {
+        dotEl.className = hasOpened
+          ? "w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping shrink-0"
+          : "w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0";
+      }
+      if (labelEl) {
+        labelEl.textContent = appState.bidApiUrl ? `${todayStr} 자동연동 중` : `${todayStr} 기준 점검됨`;
+      }
+
+      if (appState.bids.length === 0) {
+        listEl.innerHTML = `
+          <li class="text-center py-3 text-[11px] text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+            감시할 입찰 공고 키워드를 등록하세요.
+          </li>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = appState.bids.map((item, idx) => {
+        const isOpened = item.status === "opened";
+        const rowStyle = isOpened ? "bg-rose-50/80 border-rose-300" : "bg-blue-50/30 border-blue-100";
+        const badgeStyle = isOpened ? "bg-rose-600 text-white hover:bg-rose-700" : "bg-blue-600 text-white hover:bg-blue-700";
+        const badgeText = isOpened ? "개찰완료" : "진행사항 없음";
+
+        return `
+          <li class="p-2.5 rounded-xl border ${rowStyle} transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(item.keyword)}</span>
+                  <button onclick="toggleBidStatus(${idx})" title="클릭하여 진행사항 없음 / 개찰완료 상태 전환"
+                          class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeStyle} transition cursor-pointer shrink-0">
+                    ${badgeText}
+                  </button>
+                </div>
+                ${item.summary ? `
+                  <div class="text-[11px] font-bold text-rose-700 mt-1 break-keep leading-snug">
+                    ${escapeHtml(item.summary)}
+                  </div>
+                ` : `
+                  <div class="text-[10px] text-slate-400 mt-0.5">
+                    최근 확인: ${escapeHtml(item.lastChecked || todayStr)}
+                  </div>
+                `}
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openG2BWithKeyword(${idx})" title="키워드 복사 후 나라장터 열기"
+                        class="px-2 py-1 rounded-lg text-[11px] font-bold ${isOpened ? "bg-rose-100 text-rose-700 hover:bg-rose-200" : "bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600"} transition cursor-pointer">
+                  ${isOpened ? "결과확인 ↗" : "조회 ↗"}
+                </button>
+                <button onclick="deleteBidKeyword(${idx})" title="삭제"
+                        class="text-[11px] text-slate-400 hover:text-rose-500 px-1 cursor-pointer">✕</button>
+              </div>
+            </div>
+          </li>
+        `;
+      }).join("");
+    }
+
+    // ===== 오늘의 할 일 함수 =====
     function renderTodos() {
       const listEl = document.getElementById("todo-list");
       const doneCount = appState.todos.filter(t => t.done).length;
@@ -1209,7 +1491,7 @@
 
       const clone = document.documentElement.cloneNode(true);
       clone.querySelectorAll("style").forEach((s, i) => { if (i > 0) s.remove(); });
-      ["quick-links-container", "feed-tabs", "tab-subtool-area", "feed-cards-container", "todo-list", "approval-list", "modal-body"].forEach(id => {
+      ["quick-links-container", "feed-tabs", "tab-subtool-area", "feed-cards-container", "todo-list", "approval-list", "bid-list", "modal-body"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
       });
