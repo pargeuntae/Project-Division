@@ -55,7 +55,7 @@
   <!-- Toast Notification Banner -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 hidden">
     <span id="toast-icon">✅</span>
-    <span id="toast-msg">피드 카드가 저장되었습니다.</span>
+    <span id="toast-msg">저장되었습니다.</span>
   </div>
 
   <!-- Custom Modal -->
@@ -65,24 +65,7 @@
         <h3 id="modal-title" class="text-lg font-bold text-slate-900">피드 카드 수정</h3>
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
-      <div id="modal-body" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">분류 태그</label>
-          <input id="m-card-badge" type="text" value="NEWS" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">제목</label>
-          <input id="m-card-title" type="text" value="1208(화) : 동절기 감리" placeholder="카드 제목을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">내용 (줄바꿈 지원)</label>
-          <textarea id="m-card-content" rows="4" placeholder="핵심 내용을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">• 평균</textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">참고 링크 (선택)</label>
-          <input id="m-card-link" type="url" value="https://drive.google.com/file/d/1aed6sRc4XHbKqtIjvvCtQPO-vh3J8avL/view?usp=sharing" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-        </div>
-      </div>
+      <div id="modal-body" class="space-y-4"></div>
       <div class="mt-6 flex justify-end gap-2">
         <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200">취소</button>
         <button id="modal-save-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700">저장하기</button>
@@ -99,7 +82,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (15:31)</span>
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (17:45)</span>
         <button id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border hover:bg-slate-50 transition flex items-center gap-1.5 cursor-pointer bg-white text-slate-700 border-slate-300">
           <span>✏️</span>
           <span id="edit-btn-label">상단/피드 편집</span>
@@ -188,35 +171,36 @@
       <!-- RIGHT COLUMN -->
       <aside class="lg:col-span-4 space-y-5">
 
-        <!-- Widget 1: Focus Timer -->
+        <!-- Widget 1: (주)이산 전자결재 현황 -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <h2 class="text-sm font-extrabold text-slate-900">쇼츠 방어 · 집중 타이머</h2>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+              <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">🏗️ (주)이산 전자결재</h2>
             </div>
-            <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
-              <span class="text-xs">🔥</span>
-              <span class="text-xs font-bold text-amber-800">노쇼츠 <span id="streak-count">1</span>일째</span>
-              <button onclick="incrementStreak()" title="오늘도 쇼츠 안 봄 +1일" class="ml-1 text-xs font-black text-amber-700 hover:text-amber-900 cursor-pointer">+</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openIsanApprovalPopup()" title="작은 팝업창으로 결재함 열기" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
+                팝업 열기
+              </button>
+              <a href="https://ep.isaneng.co.kr/s_index_ISAN.aspx?linkurl=" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
+                그룹웨어 접속 ↗
+              </a>
             </div>
           </div>
 
-          <div class="bg-slate-900 text-white rounded-2xl p-4 text-center">
-            <div id="timer-mode-label" class="text-xs font-semibold text-blue-300 mb-1">딥워크 집중 모드 (25분)</div>
-            <div id="timer-display" class="text-4xl font-black tracking-wider font-mono my-1">25:00</div>
-            <div class="flex justify-center gap-2 mt-3">
-              <button id="timer-start-btn" onclick="toggleTimer()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition cursor-pointer">
-                시작
-              </button>
-              <button onclick="resetTimer(25)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 transition cursor-pointer">
-                25분
-              </button>
-              <button onclick="resetTimer(5)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 transition cursor-pointer">
-                5분 휴식
-              </button>
-            </div>
-          </div>
+          <p class="text-[11px] text-slate-500 mb-2.5 leading-relaxed">
+            사내 그룹웨어 보안 정책상 외부 페이지 직접 로드는 차단되므로, 버튼으로 결재창을 바로 열거나 아래에 결재 대기 안건을 메모해 관리하세요.
+          </p>
+
+          <!-- 수동 결재 대기 메모 입력 -->
+          <form onsubmit="addApprovalItem(event)" class="flex gap-1.5 mb-2.5">
+            <input id="new-approval-input" type="text" placeholder="결재 대기 안건 메모 (예: 형산강 T/K 기안)" class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-blue-500 focus:outline-none">
+            <button type="submit" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition shrink-0 cursor-pointer">
+              추가
+            </button>
+          </form>
+
+          <ul id="approval-list" class="space-y-1.5 max-h-40 overflow-y-auto card-scroll pr-1"></ul>
         </div>
 
         <!-- Widget 2: Today's Routine & To-Do Checklist -->
@@ -282,6 +266,7 @@
       "activeTab": "engineering",
       "scratchpad": "• 제슨황 섹스는 했지만 사랑은 안니다. \"남자로서 이해한다..\"\n• 한준후 후보자의 학력 의혹 \"헛.. 실력이냐 인성이냐\"\n- AI and Quantum computing이 암호화를 무력화 할 수도 있다. \"그정도면 지구 모든 시스템은 어떻게 되는거지\"\n",
       "gratitude": "무의식적으로 포털 메인에 들어가는 습관을 멈추고 나만의 대시보드를 구축했다.",
+      "approvals": [],
       "quickLinks": [
             {
                   "id": "ql1",
@@ -340,7 +325,7 @@
             },
             {
                   "id": "language",
-                  "label": "영자신문·어학",
+                  "label": "모두의 AI",
                   "icon": "🌍"
             },
             {
@@ -372,7 +357,7 @@
                         "id": "c_eng3",
                         "badge": "NEWS",
                         "title": "1208(화) : 중랑천 3자제안(차봉근)",
-                        "content": "• 성과품 품질관리",
+                        "content": "• 제3자 보완설계\n• 매주 화요일 회의참석(공사비 절감)",
                         "link": ""
                   },
                   {
@@ -420,18 +405,112 @@
             ],
             "language": [
                   {
-                        "id": "c_lang1",
-                        "badge": "토목·지반 영단어",
-                        "title": "오늘의 전공 영어 핵심 표현",
-                        "content": "• Factor of Safety (안전율) / Pore Water Pressure (간극수압)\n• Shear Strength Parameters (전단강도정수) / Slope Stability Analysis (사면안정해석)",
-                        "link": "https://en.dict.naver.com/"
+                        "id": "c_ai1",
+                        "badge": "해외",
+                        "icon": "🤖",
+                        "title": "ChatGPT",
+                        "subtitle": "대화형 AI",
+                        "content": "#텍스트생성 #질문응답 #요약 #실시간웹검색",
+                        "link": "https://chatgpt.com/"
                   },
                   {
-                        "id": "c_lang2",
-                        "badge": "다국어 한 줄",
-                        "title": "일본어 · 중국어 · 스페인어 인사 & 여행 표현",
-                        "content": "• [일] 今日も一歩ずつ前に進みましょう。(오늘도 한 걸음씩 앞으로 나아갑시다)\n• [서] Poco a poco se va lejos. (조금씩 가다 보면 멀리 간다)",
-                        "link": ""
+                        "id": "c_ai2",
+                        "badge": "해외",
+                        "icon": "🧠",
+                        "title": "클로드 (Claude)",
+                        "subtitle": "대화형 어시스턴트",
+                        "content": "#AI #챗봇 #문서분석 #코딩어시스턴트",
+                        "link": "https://claude.ai/"
+                  },
+                  {
+                        "id": "c_ai3",
+                        "badge": "해외",
+                        "icon": "✨",
+                        "title": "제미나이 (Gemini)",
+                        "subtitle": "Google 대화형 AI",
+                        "content": "#AI어시스턴트 #글쓰기지원 #계획수립",
+                        "link": "https://gemini.google.com/"
+                  },
+                  {
+                        "id": "c_ai4",
+                        "badge": "해외",
+                        "icon": "🔍",
+                        "title": "퍼플렉시티",
+                        "subtitle": "AI 기반 검색 엔진",
+                        "content": "#AI검색엔진 #실시간답변 #출처제공",
+                        "link": "https://www.perplexity.ai/"
+                  },
+                  {
+                        "id": "c_ai5",
+                        "badge": "국내",
+                        "icon": "🇰🇷",
+                        "title": "뤼튼 (Wrtn)",
+                        "subtitle": "생성형 AI 포털",
+                        "content": "#글쓰기 #카피라이팅 #생산성 #교육",
+                        "link": "https://wrtn.ai/"
+                  },
+                  {
+                        "id": "c_ai6",
+                        "badge": "해외",
+                        "icon": "🎨",
+                        "title": "미드저니",
+                        "subtitle": "이미지 생성 플랫폼",
+                        "content": "#이미지생성 #고화질디자인 #스타일지원",
+                        "link": "https://www.midjourney.com/"
+                  },
+                  {
+                        "id": "c_ai7",
+                        "badge": "국내",
+                        "icon": "🎬",
+                        "title": "AI STUDIOS",
+                        "subtitle": "가상인간 영상합성",
+                        "content": "#AI가상인간 #영상합성 #텍스트비디오",
+                        "link": "https://www.aistudios.com/"
+                  },
+                  {
+                        "id": "c_ai8",
+                        "badge": "해외",
+                        "icon": "🎵",
+                        "title": "Suno (수노)",
+                        "subtitle": "음악 생성 플랫폼",
+                        "content": "#AI음악생성 #노래제작 #인공지능작곡",
+                        "link": "https://suno.com/"
+                  },
+                  {
+                        "id": "c_ai9",
+                        "badge": "해외",
+                        "icon": "⚡",
+                        "title": "젠스파크",
+                        "subtitle": "맞춤형 AI 검색 엔진",
+                        "content": "#AI검색 #맞춤형정보 #자료조사",
+                        "link": "https://www.genspark.ai/"
+                  },
+                  {
+                        "id": "c_ai10",
+                        "badge": "해외",
+                        "icon": "🪟",
+                        "title": "MS 코파일럿",
+                        "subtitle": "오피스 생산성 도구",
+                        "content": "#AI어시스턴트 #문서작성 #데이터분석",
+                        "link": "https://copilot.microsoft.com/"
+                  },
+                  {
+                        "id": "c_ai11",
+                        "badge": "해외",
+                        "icon": "🌐",
+                        "title": "Dora AI",
+                        "subtitle": "AI 웹사이트 생성",
+                        "content": "#AI웹사이트 #노코드플랫폼 #3D디자인",
+                        "link": "https://www.dora.run/"
+                  },
+                  {
+                        "id": "c_ai12",
+                        "badge": "해외",
+                        "icon": "🎥",
+                        "title": "Higgsfield AI",
+                        "subtitle": "이미지·영상 플랫폼",
+                        "content": "#이미지영상변환 #시네마틱 #모션컨트롤",
+                        "link": "https://higgsfield.ai/"
                   }
             ],
             "fitness": [
@@ -503,10 +582,6 @@
     let appState = loadState();
     let isEditMode = false;
 
-    let timerSeconds = 25 * 60;
-    let timerInterval = null;
-    let isTimerRunning = false;
-
     function loadState() {
       const currentDefaultStr = JSON.stringify(DEFAULT_STATE);
       try {
@@ -556,7 +631,6 @@
       bannerEl.contentEditable = isEditMode ? "true" : "false";
       bannerEl.classList.toggle("edit-highlight", isEditMode);
 
-      document.getElementById("streak-count").textContent = appState.streak;
       document.getElementById("scratchpad-textarea").value = appState.scratchpad || "";
       document.getElementById("gratitude-input").value = appState.gratitude || "";
 
@@ -569,6 +643,7 @@
       renderSubtool();
       renderFeedCards();
       renderTodos();
+      renderApprovals();
     }
 
     function renderQuickLinks() {
@@ -616,7 +691,7 @@
       const box = document.getElementById("tab-subtool-area");
       const tab = appState.activeTab;
 
-      if (tab === "engineering") {
+      if (tab === "engineering" || tab === "language") {
         box.classList.add("hidden");
         box.innerHTML = "";
         return;
@@ -624,23 +699,7 @@
 
       box.classList.remove("hidden");
 
-      if (tab === "language") {
-        box.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-extrabold text-indigo-700">🗣️ 오늘의 한·영 양방향 영작 퀴즈</span>
-              <p class="text-xs font-medium text-slate-800 mt-0.5">"사면의 안전율을 확보하기 위해 배수 대책을 수립해야 한다."</p>
-              <p id="eng-quiz-ans" class="hidden text-xs font-bold text-blue-700 mt-1">
-                → "Drainage measures must be established to ensure the slope's factor of safety."
-              </p>
-            </div>
-            <button onclick="document.getElementById('eng-quiz-ans').classList.toggle('hidden')"
-                    class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">
-              영작 정답 보기/숨기기
-            </button>
-          </div>
-        `;
-      } else if (tab === "fitness") {
+      if (tab === "fitness") {
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-extrabold text-emerald-800">🏃 오늘의 컨디션 & 운동 목표</span>
@@ -672,13 +731,72 @@
     function renderFeedCards() {
       const container = document.getElementById("feed-cards-container");
       const list = appState.cards[appState.activeTab] || [];
+      const isAiTab = appState.activeTab === "language";
+
+      // 모두의 AI 탭은 한 줄에 6개 버튼 그리드, 나머지 탭은 2열 카드 그리드
+      if (isAiTab) {
+        container.className = "p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5";
+      } else {
+        container.className = "p-4 grid grid-cols-1 md:grid-cols-2 gap-4";
+      }
 
       if (list.length === 0) {
         container.innerHTML = `
           <div class="col-span-full text-center py-10 text-slate-400 text-sm">
-            등록된 카드가 없습니다. 우측 상단 <b>[+ 카드 추가]</b> 버튼으로 나만의 노트를 만들어보세요.
+            등록된 항목이 없습니다. 우측 상단 <b>[+ 카드 추가]</b> 버튼으로 추가해보세요.
           </div>
         `;
+        return;
+      }
+
+      if (isAiTab) {
+        container.innerHTML = list.map((card, idx) => {
+          const isDomestic = (card.badge || "").includes("국내");
+          const badgeStyle = isDomestic
+            ? "bg-blue-50 text-blue-700 border-blue-200"
+            : "bg-indigo-50 text-indigo-700 border-indigo-200";
+          const hrefAttr = card.link ? `href="${escapeHtml(card.link)}" target="_blank" rel="noopener noreferrer"` : `href="#none" onclick="event.preventDefault(); openEditFeedCardModal(${idx});"`;
+
+          return `
+            <div class="relative group">
+              <a ${hrefAttr}
+                 class="h-[146px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50/90 hover:border-blue-400 hover:shadow-md transition p-2.5 flex flex-col justify-between text-center">
+                <!-- 상단: 아이콘 + 해외/국내 뱃지 & 서비스명 -->
+                <div class="flex items-center gap-2 text-left">
+                  <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">
+                    ${escapeHtml(card.icon || "🤖")}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <span class="inline-block text-[10px] font-bold px-1.5 py-0.2 rounded border ${badgeStyle} leading-tight mb-0.5">
+                      ${escapeHtml(card.badge || "해외")}
+                    </span>
+                    <div class="text-xs font-extrabold text-slate-900 truncate leading-tight">
+                      ${escapeHtml(card.title)}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 중단: 파란색 핵심 한 줄 설명 -->
+                <div class="text-[11px] font-bold text-blue-600 truncate px-0.5 mt-1">
+                  ${escapeHtml(card.subtitle || "AI 어시스턴트")}
+                </div>
+
+                <!-- 하단: 해시태그 설명 -->
+                <p class="text-[10px] text-slate-500 leading-snug line-clamp-2 break-keep">
+                  ${escapeHtml(card.content)}
+                </p>
+              </a>
+
+              <!-- 마우스 오버 시 수정/삭제 미니 버튼 -->
+              <div class="absolute -top-1.5 -right-1.5 hidden group-hover:flex items-center gap-0.5 bg-white border border-slate-200 rounded-lg shadow-sm px-1 py-0.5 z-10">
+                <button onclick="openEditFeedCardModal(${idx})" title="수정"
+                        class="text-[10px] text-slate-500 hover:text-blue-600 px-1 cursor-pointer">✎</button>
+                <button onclick="deleteFeedCard(${idx})" title="삭제"
+                        class="text-[10px] text-slate-500 hover:text-rose-600 px-1 cursor-pointer">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("");
         return;
       }
 
@@ -687,7 +805,7 @@
           <div class="flex flex-col flex-1 min-h-0">
             <div class="flex items-center justify-between gap-2 mb-1.5 shrink-0">
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">${escapeHtml(card.badge || "NEWS")}</span>
-             <div class="flex items-center gap-0.5">
+              <div class="flex items-center gap-0.5">
                 <button onclick="openEditFeedCardModal(${idx})" title="카드 수정"
                         class="text-xs text-slate-400 hover:text-blue-600 px-1.5 py-0.5 rounded cursor-pointer">수정</button>
                 <button onclick="deleteFeedCard(${idx})" title="카드 삭제"
@@ -704,15 +822,21 @@
               <p class="text-xs sm:text-sm text-slate-600 whitespace-pre-line leading-relaxed">${escapeHtml(card.content)}</p>
             </div>
           </div>
-          ${card.link ? `
-            <div class="mt-2 pt-2 border-t border-slate-100 flex justify-end shrink-0">
+          <div class="mt-2 pt-2 border-t border-slate-100 flex justify-end shrink-0">
+            ${card.link ? `
               <a href="${escapeHtml(card.link)}" target="_blank" rel="noopener noreferrer"
                  class="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1">
                 <span>바로가기 열기</span>
                 <span>↗</span>
               </a>
-            </div>
-          ` : ""}
+            ` : `
+              <button onclick="openEditFeedCardModal(${idx})"
+                      class="text-xs font-medium text-slate-400 hover:text-blue-600 inline-flex items-center gap-1 cursor-pointer">
+                <span>링크 등록하기</span>
+                <span>+</span>
+              </button>
+            `}
+          </div>
         </article>
       `).join("");
     }
@@ -729,6 +853,63 @@
 
       persistState();
       renderFeedCards();
+    }
+
+    function openIsanApprovalPopup() {
+      const url = "https://ep.isaneng.co.kr/s_index_ISAN.aspx?linkurl=";
+      window.open(url, "isan_ep_popup", "width=1100,height=800,scrollbars=yes,resizable=yes");
+    }
+
+    function renderApprovals() {
+      const listEl = document.getElementById("approval-list");
+      if (!listEl) return;
+      const items = appState.approvals || [];
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <li class="text-center py-3 text-[11px] text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+            등록된 결재 대기 메모가 없습니다.
+          </li>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map((item, idx) => `
+        <li class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border ${item.done ? "bg-slate-50 border-slate-100" : "bg-blue-50/40 border-blue-100"}">
+          <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleApproval(${idx})"
+                   class="w-3.5 h-3.5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" />
+            <span class="text-xs truncate ${item.done ? "line-through text-slate-400" : "text-slate-800 font-semibold"}">
+              ${escapeHtml(item.text)}
+            </span>
+          </label>
+          <button onclick="deleteApproval(${idx})" class="text-[11px] text-slate-400 hover:text-rose-500 px-1 cursor-pointer">✕</button>
+        </li>
+      `).join("");
+    }
+
+    function addApprovalItem(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-approval-input");
+      const text = input.value.trim();
+      if (!text) return;
+      if (!appState.approvals) appState.approvals = [];
+      appState.approvals.unshift({ id: "ap_" + Date.now(), text, done: false });
+      input.value = "";
+      persistState();
+      renderApprovals();
+    }
+
+    function toggleApproval(idx) {
+      appState.approvals[idx].done = !appState.approvals[idx].done;
+      persistState();
+      renderApprovals();
+    }
+
+    function deleteApproval(idx) {
+      appState.approvals.splice(idx, 1);
+      persistState();
+      renderApprovals();
     }
 
     function renderTodos() {
@@ -817,13 +998,6 @@
       persistState();
     }
 
-    function incrementStreak() {
-      appState.streak = (appState.streak || 0) + 1;
-      persistState();
-      document.getElementById("streak-count").textContent = appState.streak;
-      showToast(`노쇼츠 ${appState.streak}일 달성! 훌륭합니다.`, "🔥");
-    }
-
     function addTodo(e) {
       e.preventDefault();
       const input = document.getElementById("new-todo-input");
@@ -906,34 +1080,75 @@
 
     function openFeedCardModal(editIdx = null) {
       const isEdit = editIdx !== null;
+      const isAiTab = appState.activeTab === "language";
       const list = appState.cards[appState.activeTab] || [];
-      const item = isEdit ? list[editIdx] : { badge: "NEWS", title: "", content: "", link: "" };
+      const item = isEdit
+        ? list[editIdx]
+        : (isAiTab
+            ? { badge: "해외", icon: "🤖", title: "", subtitle: "", content: "", link: "" }
+            : { badge: "NEWS", title: "", content: "", link: "" });
 
-      document.getElementById("modal-title").textContent = isEdit ? "피드 카드 수정" : "새 피드 카드 추가";
-      document.getElementById("modal-body").innerHTML = `
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">분류 태그</label>
-          <input id="m-card-badge" type="text" value="${escapeHtml(item.badge)}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">제목</label>
-          <input id="m-card-title" type="text" value="${escapeHtml(item.title)}" placeholder="카드 제목을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">내용 (줄바꿈 지원)</label>
-          <textarea id="m-card-content" rows="4" placeholder="핵심 내용을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${escapeHtml(item.content)}</textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">참고 링크 (선택)</label>
-          <input id="m-card-link" type="url" value="${escapeHtml(item.link || "")}" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-      `;
+      document.getElementById("modal-title").textContent = isAiTab
+        ? (isEdit ? "AI 서비스 버튼 수정" : "새 AI 서비스 버튼 추가")
+        : (isEdit ? "피드 카드 수정" : "새 피드 카드 추가");
+
+      if (isAiTab) {
+        document.getElementById("modal-body").innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">구분 (해외 / 국내)</label>
+              <input id="m-card-badge" type="text" value="${escapeHtml(item.badge || "해외")}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">아이콘 (이모지)</label>
+              <input id="m-card-icon" type="text" value="${escapeHtml(item.icon || "🤖")}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">AI 서비스명</label>
+            <input id="m-card-title" type="text" value="${escapeHtml(item.title)}" placeholder="예: ChatGPT" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">핵심 한 줄 설명 (파란 글씨)</label>
+            <input id="m-card-subtitle" type="text" value="${escapeHtml(item.subtitle || "")}" placeholder="예: 대화형 AI" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">해시태그 설명</label>
+            <input id="m-card-content" type="text" value="${escapeHtml(item.content)}" placeholder="예: #텍스트생성 #요약 #실시간검색" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">연결 URL</label>
+            <input id="m-card-link" type="url" value="${escapeHtml(item.link || "")}" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        `;
+      } else {
+        document.getElementById("modal-body").innerHTML = `
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">분류 태그</label>
+            <input id="m-card-badge" type="text" value="${escapeHtml(item.badge)}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">제목</label>
+            <input id="m-card-title" type="text" value="${escapeHtml(item.title)}" placeholder="카드 제목을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">내용 (줄바꿈 지원)</label>
+            <textarea id="m-card-content" rows="4" placeholder="핵심 내용을 입력하세요" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${escapeHtml(item.content)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">참고 링크 (선택)</label>
+            <input id="m-card-link" type="url" value="${escapeHtml(item.link || "")}" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        `;
+      }
 
       document.getElementById("modal-save-btn").onclick = () => {
-        const badge = document.getElementById("m-card-badge").value.trim() || "NEWS";
+        const badge = document.getElementById("m-card-badge").value.trim() || (isAiTab ? "해외" : "NEWS");
         const title = document.getElementById("m-card-title").value.trim();
         const content = document.getElementById("m-card-content").value.trim();
         const link = document.getElementById("m-card-link").value.trim();
+        const iconEl = document.getElementById("m-card-icon");
+        const subEl = document.getElementById("m-card-subtitle");
 
         if (!title || !content) {
           showToast("제목과 내용을 입력해주세요.", "⚠️");
@@ -941,21 +1156,28 @@
         }
         if (!appState.cards[appState.activeTab]) appState.cards[appState.activeTab] = [];
 
+        const newCardData = {
+          ...item,
+          badge,
+          title,
+          content,
+          link,
+          ...(iconEl ? { icon: iconEl.value.trim() || "🤖" } : {}),
+          ...(subEl ? { subtitle: subEl.value.trim() || "AI 도구" } : {})
+        };
+
         if (isEdit) {
-          appState.cards[appState.activeTab][editIdx] = { ...item, badge, title, content, link };
+          appState.cards[appState.activeTab][editIdx] = newCardData;
         } else {
-          appState.cards[appState.activeTab].unshift({
+          appState.cards[appState.activeTab].push({
             id: "c_" + Date.now(),
-            badge,
-            title,
-            content,
-            link
+            ...newCardData
           });
         }
         persistState();
         renderFeedCards();
         closeModal();
-        showToast("피드 카드가 저장되었습니다.");
+        showToast("저장되었습니다.");
       };
 
       openModal();
@@ -965,7 +1187,7 @@
       appState.cards[appState.activeTab].splice(idx, 1);
       persistState();
       renderFeedCards();
-      showToast("카드가 삭제되었습니다.", "🗑️");
+      showToast("삭제되었습니다.", "🗑️");
     }
 
     function openModal() {
@@ -980,46 +1202,6 @@
       overlay.classList.remove("flex");
     }
 
-    function updateTimerDisplay() {
-      const mins = Math.floor(timerSeconds / 60);
-      const secs = timerSeconds % 60;
-      document.getElementById("timer-display").textContent =
-        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById("timer-start-btn");
-      if (isTimerRunning) {
-        clearInterval(timerInterval);
-        isTimerRunning = false;
-        btn.textContent = "계속";
-      } else {
-        isTimerRunning = true;
-        btn.textContent = "일시정지";
-        timerInterval = setInterval(() => {
-          if (timerSeconds > 0) {
-            timerSeconds--;
-            updateTimerDisplay();
-          } else {
-            clearInterval(timerInterval);
-            isTimerRunning = false;
-            btn.textContent = "시작";
-            showToast("집중 세션이 완료되었습니다! 잠시 눈을 쉬어주세요.", "🎉");
-          }
-        }, 1000);
-      }
-    }
-
-    function resetTimer(minutes) {
-      clearInterval(timerInterval);
-      isTimerRunning = false;
-      timerSeconds = minutes * 60;
-      document.getElementById("timer-start-btn").textContent = "시작";
-      document.getElementById("timer-mode-label").textContent =
-        minutes === 25 ? "딥워크 집중 모드 (25분)" : "짧은 휴식 모드 (5분)";
-      updateTimerDisplay();
-    }
-
     function exportUpdatedHTML() {
       const currentBanner = document.getElementById("top-banner-text").innerText.trim();
       if (currentBanner) appState.bannerText = currentBanner;
@@ -1027,7 +1209,7 @@
 
       const clone = document.documentElement.cloneNode(true);
       clone.querySelectorAll("style").forEach((s, i) => { if (i > 0) s.remove(); });
-      ["quick-links-container", "feed-tabs", "tab-subtool-area", "feed-cards-container", "todo-list"].forEach(id => {
+      ["quick-links-container", "feed-tabs", "tab-subtool-area", "feed-cards-container", "todo-list", "approval-list", "modal-body"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
       });
@@ -1073,7 +1255,6 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       renderAll();
-      updateTimerDisplay();
     });
   </script>
 
