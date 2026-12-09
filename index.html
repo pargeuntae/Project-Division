@@ -29,7 +29,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* 카드 내부 스크롤바 스타일 */
     .card-scroll::-webkit-scrollbar {
       width: 5px;
     }
@@ -206,11 +205,11 @@
           <ul id="approval-list" class="space-y-1.5 max-h-40 overflow-y-auto card-scroll pr-1"></ul>
         </div>
 
-        <!-- Widget 1-2: 입찰 및 낙찰 (나라장터 모니터링) -->
+        <!-- Widget 1-2: 입찰 및 낙찰 (나라장터 개찰일자 모니터링) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2 min-w-0">
-              <span id="bid-header-dot" class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+              <span id="bid-header-dot" class="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0"></span>
               <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">📢 입찰 및 낙찰</h2>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -218,7 +217,7 @@
                       class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
                 ⚙️
               </button>
-              <button onclick="runDailyBidCheck(true)" title="나라장터 개찰결과 실시간 점검 실행"
+              <button onclick="runDailyBidCheck(true)" title="나라장터 개찰일자 실시간 점검 실행"
                       class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
                 일일 점검
               </button>
@@ -230,7 +229,7 @@
           </div>
 
           <div class="flex items-center justify-between text-[11px] text-slate-500 mb-2.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-            <span>하루 1회 자동 비교 · 뱃지 클릭 시 상태 전환</span>
+            <span>뱃지 클릭 시 개찰일자 입력·수정</span>
             <span id="bid-last-check-label" class="font-semibold text-blue-600">점검 완료</span>
           </div>
 
@@ -315,9 +314,10 @@
             {
                   "id": "bid_1",
                   "keyword": "치산지구",
-                  "status": "none",
-                  "lastChecked": "",
-                  "summary": ""
+                  "status": "opened",
+                  "openDate": "2026-12-08",
+                  "lastChecked": "2026-12-09",
+                  "summary": "입찰공고번호 R26BK01861282"
             }
       ],
       "quickLinks": [
@@ -964,7 +964,7 @@
       renderApprovals();
     }
 
-    // ===== 입찰 및 낙찰 (나라장터 자동감시) 함수 =====
+    // ===== 입찰 및 낙찰 (나라장터 개찰일자 모니터링) 함수 =====
     function getTodayDateStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -974,7 +974,7 @@
       document.getElementById("modal-title").textContent = "나라장터 자동감시 (Apps Script URL) 설정";
       document.getElementById("modal-body").innerHTML = `
         <p class="text-xs text-slate-600 leading-relaxed">
-          Google Apps Script 배포 후 발급받은 <b>웹 앱 URL</b>을 입력하면 개찰완료 여부 및 (주)이산 투찰순위가 자동 동기화됩니다.
+          Google Apps Script 배포 후 발급받은 <b>웹 앱 URL</b>을 입력하면 개찰일자 공고 여부 및 정보가 자동 동기화됩니다.
         </p>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Apps Script 웹 앱 URL</label>
@@ -1005,17 +1005,28 @@
         const res = await fetch(reqUrl);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.bids)) {
-          appState.bids = data.bids.map((b, i) => ({
-            id: "bid_" + i,
-            keyword: b.keyword,
-            status: b.status || "none",
-            lastChecked: b.lastChecked || getTodayDateStr(),
-            summary: b.summary || ""
-          }));
+          const prevMap = {};
+          (appState.bids || []).forEach(old => { prevMap[old.keyword] = old; });
+
+          appState.bids = data.bids.map((b, i) => {
+            const prev = prevMap[b.keyword] || {};
+            const dateMatch = (b.openDate || b.summary || "").match(/20\d{2}-\d{2}-\d{2}/);
+            const detectedDate = b.openDate || (dateMatch ? dateMatch[0] : "") || prev.openDate || "";
+            const isOpened = Boolean(detectedDate) || b.status === "opened";
+
+            return {
+              id: "bid_" + i,
+              keyword: b.keyword,
+              status: isOpened ? "opened" : "none",
+              openDate: detectedDate,
+              lastChecked: b.lastChecked || getTodayDateStr(),
+              summary: b.summary || prev.summary || ""
+            };
+          });
           persistState();
           renderBids();
           if (forceCheck) {
-            showToast("나라장터 개찰결과 실시간 동기화 완료!", "✅");
+            showToast("나라장터 개찰일자 실시간 동기화 완료!", "✅");
           }
         }
       } catch (e) {
@@ -1035,7 +1046,6 @@
       const todayStr = getTodayDateStr();
       appState.bids.forEach(item => {
         item.lastChecked = todayStr;
-        if (item.status !== "opened") item.status = "none";
       });
       persistState();
       renderBids();
@@ -1045,7 +1055,7 @@
           navigator.clipboard.writeText(appState.bids[0].keyword).catch(() => {});
         }
         window.open("https://www.g2b.go.kr/", "_blank", "noopener,noreferrer");
-        showToast("일일 점검 완료! 첫 번째 키워드가 복사되었습니다. 나라장터에서 Ctrl+V로 조회하세요.", "📢");
+        showToast("일일 점검 완료! 키워드가 복사되었습니다. 나라장터에서 Ctrl+V로 조회하세요.", "📢");
       }
     }
 
@@ -1063,18 +1073,48 @@
       showToast(`'${item.keyword}' 복사 완료! 나라장터 검색창에 Ctrl+V로 확인하세요.`, "🔍");
     }
 
-    function toggleBidStatus(idx) {
+    function openEditBidModal(idx) {
       const item = appState.bids[idx];
       if (!item) return;
-      item.status = item.status === "opened" ? "none" : "opened";
-      item.lastChecked = getTodayDateStr();
-      persistState();
-      renderBids();
-      if (item.status === "opened") {
-        showToast(`'${item.keyword}' 상태가 [개찰완료]로 변경되었습니다.`, "🔴");
-      } else {
-        showToast(`'${item.keyword}' 상태가 [진행사항 없음]으로 변경되었습니다.`, "🔵");
-      }
+
+      document.getElementById("modal-title").textContent = `'${item.keyword}' 개찰일자 설정`;
+      document.getElementById("modal-body").innerHTML = `
+        <p class="text-xs text-slate-600 leading-relaxed">
+          개찰일자를 입력하면 <b>빨간색 [공고일자 YYYY-MM-DD]</b>로 표시되며, 비워두면 <b>파란색 [개찰일자 공고 없음]</b>으로 표시됩니다.
+        </p>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">개찰일자 (예: 2026-12-08)</label>
+          <input id="m-bid-opendate" type="date" value="${escapeHtml(item.openDate || "")}"
+                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">공고번호 / 비고 (선택)</label>
+          <input id="m-bid-summary" type="text" value="${escapeHtml(item.summary || "")}" placeholder="예: 입찰공고번호 R26BK01861282"
+                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none" />
+        </div>
+      `;
+
+      document.getElementById("modal-save-btn").onclick = () => {
+        const openDate = document.getElementById("m-bid-opendate").value.trim();
+        const summary = document.getElementById("m-bid-summary").value.trim();
+
+        item.openDate = openDate;
+        item.status = openDate ? "opened" : "none";
+        item.summary = summary;
+        item.lastChecked = getTodayDateStr();
+
+        persistState();
+        renderBids();
+        closeModal();
+
+        if (openDate) {
+          showToast(`'${item.keyword}' 공고일자 ${openDate} 반영 완료!`, "🔴");
+        } else {
+          showToast(`'${item.keyword}' 상태가 [개찰일자 공고 없음]으로 변경되었습니다.`, "🔵");
+        }
+      };
+
+      openModal();
     }
 
     function addBidKeyword(e) {
@@ -1088,6 +1128,7 @@
         id: "bid_" + Date.now(),
         keyword,
         status: "none",
+        openDate: "",
         lastChecked: getTodayDateStr(),
         summary: ""
       });
@@ -1126,13 +1167,12 @@
       appState.bids.forEach(item => {
         if (item.lastChecked !== todayStr) {
           item.lastChecked = todayStr;
-          if (item.status !== "opened") item.status = "none";
           autoChanged = true;
         }
       });
       if (autoChanged) persistState();
 
-      const hasOpened = appState.bids.some(b => b.status === "opened");
+      const hasOpened = appState.bids.some(b => Boolean(b.openDate) || b.status === "opened");
       if (dotEl) {
         dotEl.className = hasOpened
           ? "w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping shrink-0"
@@ -1152,24 +1192,24 @@
       }
 
       listEl.innerHTML = appState.bids.map((item, idx) => {
-        const isOpened = item.status === "opened";
-        const rowStyle = isOpened ? "bg-rose-50/80 border-rose-300" : "bg-blue-50/30 border-blue-100";
-        const badgeStyle = isOpened ? "bg-rose-600 text-white hover:bg-rose-700" : "bg-blue-600 text-white hover:bg-blue-700";
-        const badgeText = isOpened ? "개찰완료" : "진행사항 없음";
+        const hasOpenDate = Boolean(item.openDate);
+        const rowStyle = hasOpenDate ? "bg-rose-50/80 border-rose-300" : "bg-blue-50/30 border-blue-100";
+        const badgeStyle = hasOpenDate ? "bg-rose-600 text-white hover:bg-rose-700" : "bg-blue-600 text-white hover:bg-blue-700";
+        const badgeText = hasOpenDate ? `공고일자 ${item.openDate}` : "개찰일자 공고 없음";
 
         return `
           <li class="p-2.5 rounded-xl border ${rowStyle} transition">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(item.keyword)}</span>
-                  <button onclick="toggleBidStatus(${idx})" title="클릭하여 진행사항 없음 / 개찰완료 상태 전환"
+                  <button onclick="openEditBidModal(${idx})" title="클릭하여 개찰일자 입력 및 수정"
                           class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badgeStyle} transition cursor-pointer shrink-0">
-                    ${badgeText}
+                    ${escapeHtml(badgeText)}
                   </button>
                 </div>
                 ${item.summary ? `
-                  <div class="text-[11px] font-bold text-rose-700 mt-1 break-keep leading-snug">
+                  <div class="text-[11px] font-bold ${hasOpenDate ? "text-rose-700" : "text-slate-600"} mt-1 break-keep leading-snug">
                     ${escapeHtml(item.summary)}
                   </div>
                 ` : `
@@ -1181,8 +1221,8 @@
 
               <div class="flex items-center gap-1 shrink-0">
                 <button onclick="openG2BWithKeyword(${idx})" title="키워드 복사 후 나라장터 열기"
-                        class="px-2 py-1 rounded-lg text-[11px] font-bold ${isOpened ? "bg-rose-100 text-rose-700 hover:bg-rose-200" : "bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600"} transition cursor-pointer">
-                  ${isOpened ? "결과확인 ↗" : "조회 ↗"}
+                        class="px-2 py-1 rounded-lg text-[11px] font-bold ${hasOpenDate ? "bg-rose-100 text-rose-700 hover:bg-rose-200" : "bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600"} transition cursor-pointer">
+                  ${hasOpenDate ? "결과확인 ↗" : "조회 ↗"}
                 </button>
                 <button onclick="deleteBidKeyword(${idx})" title="삭제"
                         class="text-[11px] text-slate-400 hover:text-rose-500 px-1 cursor-pointer">✕</button>
