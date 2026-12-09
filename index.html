@@ -54,14 +54,14 @@
   <!-- Toast Notification Banner -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 hidden">
     <span id="toast-icon">✅</span>
-    <span id="toast-msg">저장되었습니다.</span>
+    <span id="toast-msg">할 일이 수정되었습니다.</span>
   </div>
 
   <!-- Custom Modal -->
   <div id="modal-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 items-center justify-center p-4 hidden">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex justify-between items-center mb-4">
-        <h3 id="modal-title" class="text-lg font-bold text-slate-900">수정</h3>
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">핵심 루틴 &amp; 할 일 수정</h3>
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
       <div id="modal-body" class="space-y-4"></div>
@@ -81,7 +81,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨</span>
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (16:38)</span>
         <button id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border hover:bg-slate-50 transition flex items-center gap-1.5 cursor-pointer bg-white text-slate-700 border-slate-300">
           <span>✏️</span>
           <span id="edit-btn-label">상단/피드 편집</span>
@@ -178,12 +178,10 @@
               <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">🏗️ (주)이산 전자결재</h2>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openIsanApprovalPopup()" title="작은 팝업창으로 결재함 열기"
-                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
+              <button onclick="openIsanApprovalPopup()" title="작은 팝업창으로 결재함 열기" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
                 팝업 열기
               </button>
-              <a href="https://ep.isaneng.co.kr/s_index_ISAN.aspx?linkurl=" target="_blank" rel="noopener noreferrer"
-                 class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
+              <a href="https://ep.isaneng.co.kr/s_index_ISAN.aspx?linkurl=" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
                 그룹웨어 접속 ↗
               </a>
             </div>
@@ -194,10 +192,8 @@
           </p>
 
           <form onsubmit="addApprovalItem(event)" class="flex gap-1.5 mb-2.5">
-            <input id="new-approval-input" type="text" placeholder="결재 대기 안건 메모 (예: 형산강 T/K 기안)"
-                   class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-blue-500 focus:outline-none">
-            <button type="submit"
-                    class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition shrink-0 cursor-pointer">
+            <input id="new-approval-input" type="text" placeholder="결재 대기 안건 메모 (예: 형산강 T/K 기안)" class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-blue-500 focus:outline-none">
+            <button type="submit" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition shrink-0 cursor-pointer">
               추가
             </button>
           </form>
@@ -213,30 +209,25 @@
               <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">📋 주간회의 자료 생성기</h2>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="copyWeeklyFolderPath()" title="E:\001 이산 토질부\... 폴더 경로 복사"
-                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
+              <button onclick="copyWeeklyFolderPath()" title="E:\001 이산 토질부\... 폴더 경로 복사" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
                 경로복사
               </button>
-              <button onclick="launchWeeklyReportGenerator()" title="내 PC의 주간회의_생성기.pyw 실행"
-                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-600 hover:bg-teal-700 text-white transition cursor-pointer whitespace-nowrap shadow-xs">
+              <button onclick="launchWeeklyReportGenerator()" title="내 PC의 주간회의_생성기.pyw 실행" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-600 hover:bg-teal-700 text-white transition cursor-pointer whitespace-nowrap shadow-xs">
                 생성기 실행 🚀
               </button>
             </div>
           </div>
 
           <div class="flex items-center justify-between text-[11px] text-slate-600 mb-2.5 bg-teal-50/70 px-2.5 py-1.5 rounded-lg border border-teal-100">
-            <span>차기 회의일(목): <strong id="next-thursday-label" class="text-teal-800"></strong></span>
-            <button onclick="downloadWeeklyRegFile()" title="처음 1회 PC 연동용 레지스트리 파일 다운로드"
-                    class="text-[10px] font-bold text-teal-700 hover:underline cursor-pointer">
+            <span>차기 회의일(목): <strong id="next-thursday-label" class="text-teal-800">2026.12.10 (12월 3주차)</strong></span>
+            <button onclick="downloadWeeklyRegFile()" title="처음 1회 PC 연동용 레지스트리 파일 다운로드" class="text-[10px] font-bold text-teal-700 hover:underline cursor-pointer">
               PC 연동파일(.reg) ⬇
             </button>
           </div>
 
           <form onsubmit="addWeeklyMemo(event)" class="flex gap-1.5 mb-2">
-            <input id="new-weekly-memo-input" type="text" placeholder="주간회의 반영사항 메모 (예: 형산강 현장설명회)"
-                   class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-teal-500 focus:outline-none">
-            <button type="submit"
-                    class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 transition shrink-0 cursor-pointer">
+            <input id="new-weekly-memo-input" type="text" placeholder="주간회의 반영사항 메모 (예: 형산강 현장설명회)" class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-teal-500 focus:outline-none">
+            <button type="submit" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 transition shrink-0 cursor-pointer">
               추가
             </button>
           </form>
@@ -248,20 +239,17 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2 min-w-0">
-              <span id="bid-header-dot" class="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0"></span>
+              <span id="bid-header-dot" class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping shrink-0"></span>
               <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">📢 입찰 및 낙찰</h2>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openBidApiSettingModal()" title="Apps Script 웹 앱 URL 설정"
-                      class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
+              <button onclick="openBidApiSettingModal()" title="Apps Script 웹 앱 URL 설정" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
                 ⚙️
               </button>
-              <button onclick="runDailyBidCheck(true)" title="나라장터 개찰일자 즉시 자동 조회"
-                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
+              <button onclick="runDailyBidCheck(true)" title="나라장터 개찰일자 즉시 자동 조회" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
                 자동 조회
               </button>
-              <a href="https://www.g2b.go.kr/" target="_blank" rel="noopener noreferrer"
-                 class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
+              <a href="https://www.g2b.go.kr/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
                 나라장터 ↗
               </a>
             </div>
@@ -269,14 +257,12 @@
 
           <div class="flex items-center justify-between text-[11px] text-slate-500 mb-2.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
             <span>나라장터 개찰일자 자동 조회 (과거 공고 포함)</span>
-            <span id="bid-last-check-label" class="font-semibold text-blue-600">자동연동 중</span>
+            <span id="bid-last-check-label" class="font-semibold text-blue-600">2026-12-09 자동연동 중</span>
           </div>
 
           <form onsubmit="addBidKeyword(event)" class="flex gap-1.5 mb-2.5">
-            <input id="new-bid-input" type="text" placeholder="공고 키워드 입력 (예: 치산지구)"
-                   class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-blue-500 focus:outline-none">
-            <button type="submit"
-                    class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition shrink-0 cursor-pointer">
+            <input id="new-bid-input" type="text" placeholder="공고 키워드 입력 (예: 치산지구)" class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-blue-500 focus:outline-none">
+            <button type="submit" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition shrink-0 cursor-pointer">
               등록
             </button>
           </form>
@@ -290,7 +276,7 @@
             <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
               <span>✅</span> 오늘의 핵심 루틴 &amp; 할 일
             </h2>
-            <span id="todo-progress" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0/2</span>
+            <span id="todo-progress" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">0/3</span>
           </div>
 
           <form onsubmit="addTodo(event)" class="flex gap-1.5 mb-3">
@@ -358,7 +344,7 @@
       "bidApiUrl": "https://script.google.com/macros/s/AKfycbxaN8dR6kbLmTdt-zHft-3OQguM619kEuK4oEAHFNyZNRiuX0FMvO3sXEeLHElQw544/exec",
       "bids": [
             {
-                  "id": "bid_1",
+                  "id": "bid_0",
                   "keyword": "치산지구",
                   "status": "opened",
                   "openDate": "2026-12-08",
@@ -455,8 +441,8 @@
                   {
                         "id": "c_eng3",
                         "badge": "NEWS",
-                        "title": "1208(화) : 중랑천 3자제안(차봉근)",
-                        "content": "• 성과품 품질관리",
+                        "title": "1211(화) : AI계획",
+                        "content": "• 각 팀장은 공종별 세부 아이템 및 담당자 지정\n - 더 세심한 검토는 토큰 비용 지불 : 3만원~5만원 예상\n - 건화는 계획부서의 자동화까지 가능한데 .. 이용자 이원화 문제예상됨",
                         "link": ""
                   },
                   {
@@ -662,6 +648,11 @@
             ]
       },
       "todos": [
+            {
+                  "id": "t_1796801141189",
+                  "text": "12/09 : 회사차 가져가기, (관악성원)",
+                  "done": false
+            },
             {
                   "id": "t_1796710773876",
                   "text": "동전 저축 목요일 : 9~11시",
