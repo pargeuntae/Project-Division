@@ -205,6 +205,45 @@
           <ul id="approval-list" class="space-y-1.5 max-h-40 overflow-y-auto card-scroll pr-1"></ul>
         </div>
 
+        <!-- Widget 1-1: 주간회의 자료 자동 생성기 (개인 PC 로컬 앱 원클릭 연동) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-600 shrink-0"></span>
+              <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">📋 주간회의 자료 생성기</h2>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="copyWeeklyFolderPath()" title="E:\001 이산 토질부\... 폴더 경로 복사"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer whitespace-nowrap">
+                경로복사
+              </button>
+              <button onclick="launchWeeklyReportGenerator()" title="내 PC의 주간회의_생성기.pyw 실행"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-600 hover:bg-teal-700 text-white transition cursor-pointer whitespace-nowrap shadow-xs">
+                생성기 실행 🚀
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-slate-600 mb-2.5 bg-teal-50/70 px-2.5 py-1.5 rounded-lg border border-teal-100">
+            <span>차기 회의일(목): <strong id="next-thursday-label" class="text-teal-800"></strong></span>
+            <button onclick="downloadWeeklyRegFile()" title="처음 1회 PC 연동용 레지스트리 파일 다운로드"
+                    class="text-[10px] font-bold text-teal-700 hover:underline cursor-pointer">
+              PC 연동파일(.reg) ⬇
+            </button>
+          </div>
+
+          <form onsubmit="addWeeklyMemo(event)" class="flex gap-1.5 mb-2">
+            <input id="new-weekly-memo-input" type="text" placeholder="주간회의 반영사항 메모 (예: 형산강 현장설명회)"
+                   class="flex-1 text-xs rounded-xl border border-slate-200 px-3 py-1.5 focus:border-teal-500 focus:outline-none">
+            <button type="submit"
+                    class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 transition shrink-0 cursor-pointer">
+              추가
+            </button>
+          </form>
+
+          <ul id="weekly-memo-list" class="space-y-1.5 max-h-36 overflow-y-auto card-scroll pr-1"></ul>
+        </div>
+
         <!-- Widget 1-2: 입찰 및 낙찰 (나라장터 개찰일자 자동감시) -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -229,7 +268,7 @@
           </div>
 
           <div class="flex items-center justify-between text-[11px] text-slate-500 mb-2.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-            <span>나라장터 개찰일자</span>
+            <span>나라장터 개찰일자 자동 조회 (과거 공고 포함)</span>
             <span id="bid-last-check-label" class="font-semibold text-blue-600">자동연동 중</span>
           </div>
 
@@ -308,7 +347,14 @@
       "activeTab": "engineering",
       "scratchpad": "• 제슨황 섹스는 했지만 사랑은 안니다. \"남자로서 이해한다..\"\n• 한준후 후보자의 학력 의혹 \"헛.. 실력이냐 인성이냐\"\n- AI and Quantum computing이 암호화를 무력화 할 수도 있다. \"그정도면 지구 모든 시스템은 어떻게 되는거지\"\n",
       "gratitude": "무의식적으로 포털 메인에 들어가는 습관을 멈추고 나만의 대시보드를 구축했다.",
-      "approvals": [],
+      "approvals": [
+            {
+                  "id": "ap_1",
+                  "text": "지안평 입찰",
+                  "done": false
+            }
+      ],
+      "weeklyMemos": [],
       "bidApiUrl": "https://script.google.com/macros/s/AKfycbxaN8dR6kbLmTdt-zHft-3OQguM619kEuK4oEAHFNyZNRiuX0FMvO3sXEeLHElQw544/exec",
       "bids": [
             {
@@ -632,6 +678,7 @@
 
     const STORAGE_KEY = "my_daum_ai_portal_v1";
     const HASH_KEY = "my_daum_ai_portal_default_hash";
+    const WEEKLY_BASE_DIR = "E:\\001 이산 토질부\\01 토질부 부서관리\\02 주간공정회의(사장님)\\2026\\12 AI 주관업무 작성";
     let appState = loadState();
     let isEditMode = false;
     let _bidSyncedOnce = false;
@@ -676,7 +723,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add("hidden");
-      }, 3200);
+      }, 3400);
     }
 
     function renderAll() {
@@ -698,6 +745,7 @@
       renderFeedCards();
       renderTodos();
       renderApprovals();
+      renderWeeklyWidget();
       renderBids();
       syncBidsFromServer();
     }
@@ -964,6 +1012,122 @@
       renderApprovals();
     }
 
+    // ===== 주간회의 자료 자동 생성기 (PC 로컬 .pyw 연동) 함수 =====
+    function getNextThursdayInfo() {
+      const today = new Date();
+      const dayOfWeek = today.getDay(); // 0=일, 4=목
+      const diff = (4 - dayOfWeek + 7) % 7;
+      const thu = new Date(today.getFullYear(), today.getMonth(), today.getDate() + diff);
+      const y = thu.getFullYear();
+      const m = thu.getMonth() + 1;
+      const d = thu.getDate();
+
+      const firstDay = new Date(y, m - 1, 1);
+      const daysToThu = (4 - firstDay.getDay() + 7) % 7;
+      const firstThuDay = 1 + daysToThu;
+      const baseWeek = firstThuDay <= 3 ? 2 : 1;
+      const weekNum = Math.max(1, baseWeek + Math.floor((d - firstThuDay) / 7));
+
+      return `${y}.${String(m).padStart(2, "0")}.${String(d).padStart(2, "0")} (${m}월 ${weekNum}주차)`;
+    }
+
+    function launchWeeklyReportGenerator() {
+      // 사용자 지정 Windows URL 프로토콜 호출
+      window.location.href = "isanweekly://run";
+      showToast("PC의 '주간회의_생성기.pyw' 실행을 요청했습니다. (안 열리면 우측 [PC 연동파일(.reg)] 1회 실행)", "🚀");
+    }
+
+    function copyWeeklyFolderPath() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(WEEKLY_BASE_DIR).catch(() => {});
+      }
+      showToast("주간회의 폴더 경로가 복사되었습니다! 탐색기 주소창에 Ctrl+V 하세요.", "📁");
+    }
+
+    function downloadWeeklyRegFile() {
+      const regContent = [
+        "Windows Registry Editor Version 5.00",
+        "",
+        "[HKEY_CURRENT_USER\\Software\\Classes\\isanweekly]",
+        "@=\"URL:ISAN Weekly Report Protocol\"",
+        "\"URL Protocol\"=\"\"",
+        "",
+        "[HKEY_CURRENT_USER\\Software\\Classes\\isanweekly\\shell]",
+        "",
+        "[HKEY_CURRENT_USER\\Software\\Classes\\isanweekly\\shell\\open]",
+        "",
+        "[HKEY_CURRENT_USER\\Software\\Classes\\isanweekly\\shell\\open\\command]",
+        "@=\"\\\"cmd.exe\\\" /c start \\\"\\\" \\\"E:\\\\001 이산 토질부\\\\01 토질부 부서관리\\\\02 주간공정회의(사장님)\\\\2026\\\\12 AI 주관업무 작성\\\\주간회의_생성기.pyw\\\"\""
+      ].join("\r\n");
+
+      const blob = new Blob([regContent], { type: "application/octet-stream" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "주간회의_생성기_PC연동등록.reg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("다운로드된 .reg 파일을 더블클릭해 [예]를 누르면 이후 원클릭 실행됩니다.", "🔧");
+    }
+
+    function renderWeeklyWidget() {
+      const thuLabel = document.getElementById("next-thursday-label");
+      if (thuLabel) {
+        thuLabel.textContent = getNextThursdayInfo();
+      }
+      const listEl = document.getElementById("weekly-memo-list");
+      if (!listEl) return;
+      const items = appState.weeklyMemos || [];
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <li class="text-center py-2.5 text-[11px] text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+            이번 주 주간회의에 넣을 주요 실적 메모가 없습니다.
+          </li>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map((item, idx) => `
+        <li class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border ${item.done ? "bg-slate-50 border-slate-100" : "bg-teal-50/40 border-teal-100"}">
+          <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleWeeklyMemo(${idx})"
+                   class="w-3.5 h-3.5 rounded text-teal-600 focus:ring-teal-500 cursor-pointer" />
+            <span class="text-xs truncate ${item.done ? "line-through text-slate-400" : "text-slate-800 font-semibold"}">
+              ${escapeHtml(item.text)}
+            </span>
+          </label>
+          <button onclick="deleteWeeklyMemo(${idx})" class="text-[11px] text-slate-400 hover:text-rose-500 px-1 cursor-pointer">✕</button>
+        </li>
+      `).join("");
+    }
+
+    function addWeeklyMemo(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-weekly-memo-input");
+      const text = input.value.trim();
+      if (!text) return;
+      if (!appState.weeklyMemos) appState.weeklyMemos = [];
+      appState.weeklyMemos.unshift({ id: "wm_" + Date.now(), text, done: false });
+      input.value = "";
+      persistState();
+      renderWeeklyWidget();
+    }
+
+    function toggleWeeklyMemo(idx) {
+      appState.weeklyMemos[idx].done = !appState.weeklyMemos[idx].done;
+      persistState();
+      renderWeeklyWidget();
+    }
+
+    function deleteWeeklyMemo(idx) {
+      appState.weeklyMemos.splice(idx, 1);
+      persistState();
+      renderWeeklyWidget();
+    }
+
     // ===== 입찰 및 낙찰 (나라장터 개찰일자 자동 조회) 함수 =====
     function getTodayDateStr() {
       const d = new Date();
@@ -971,7 +1135,7 @@
     }
 
     function openBidApiSettingModal() {
-      document.getElementById("modal-title").textContent = "나라장터 (Apps Script URL) 설정";
+      document.getElementById("modal-title").textContent = "나라장터 자동조회 (Apps Script URL) 설정";
       document.getElementById("modal-body").innerHTML = `
         <p class="text-xs text-slate-600 leading-relaxed">
           Google Apps Script 배포 후 발급받은 <b>웹 앱 URL</b>을 입력하면 나라장터에서 개찰일자 공고 여부를 자동으로 찾아 표시합니다.
@@ -1001,7 +1165,7 @@
       _bidSyncedOnce = true;
 
       const labelEl = document.getElementById("bid-last-check-label");
-      if (labelEl) labelEl.textContent = "조회 중...";
+      if (labelEl) labelEl.textContent = "나라장터 조회 중...";
 
       try {
         const reqUrl = forceCheck ? `${apiUrl}?action=check` : `${apiUrl}?action=list`;
@@ -1014,7 +1178,6 @@
           appState.bids = data.bids.map((b, i) => {
             const prev = prevMap[b.keyword] || {};
             const dateMatch = (b.openDate || b.summary || "").match(/20\d{2}-\d{2}-\d{2}/);
-            // 서버에서 새로 찾은 개찰일자가 있으면 적용, 서버가 구버전이라 비어있다면 기존 확인된 openDate 보존
             const detectedDate = b.openDate || (dateMatch ? dateMatch[0] : "") || prev.openDate || "";
             const isOpened = Boolean(detectedDate);
 
@@ -1525,7 +1688,7 @@
 
       const clone = document.documentElement.cloneNode(true);
       clone.querySelectorAll("style").forEach((s, i) => { if (i > 0) s.remove(); });
-      ["quick-links-container", "feed-tabs", "tab-subtool-area", "feed-cards-container", "todo-list", "approval-list", "bid-list", "modal-body"].forEach(id => {
+      ["quick-links-container", "feed-tabs", "tab-subtool-area", "feed-cards-container", "todo-list", "approval-list", "weekly-memo-list", "bid-list", "modal-body"].forEach(id => {
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
       });
