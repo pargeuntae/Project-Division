@@ -971,7 +971,7 @@
     }
 
     function openBidApiSettingModal() {
-      document.getElementById("modal-title").textContent = "나라장터 자동조회 (Apps Script URL) 설정";
+      document.getElementById("modal-title").textContent = "나라장터 (Apps Script URL) 설정";
       document.getElementById("modal-body").innerHTML = `
         <p class="text-xs text-slate-600 leading-relaxed">
           Google Apps Script 배포 후 발급받은 <b>웹 앱 URL</b>을 입력하면 나라장터에서 개찰일자 공고 여부를 자동으로 찾아 표시합니다.
@@ -1001,7 +1001,7 @@
       _bidSyncedOnce = true;
 
       const labelEl = document.getElementById("bid-last-check-label");
-      if (labelEl) labelEl.textContent = "나라장터 조회 중...";
+      if (labelEl) labelEl.textContent = "조회 중...";
 
       try {
         const reqUrl = forceCheck ? `${apiUrl}?action=check` : `${apiUrl}?action=list`;
