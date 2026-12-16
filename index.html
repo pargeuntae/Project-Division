@@ -61,7 +61,7 @@
   <div id="modal-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 items-center justify-center p-4 hidden">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex justify-between items-center mb-4">
-        <h3 id="modal-title" class="text-lg font-bold text-slate-900">수정</h3>
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">표 항목 수정</h3>
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
       <div id="modal-body" class="space-y-4"></div>
@@ -81,7 +81,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (16:37)</span>
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (18:02)</span>
         <button onclick="copyExportFolderPath()" title="G:\내문서\내 문서\010 지반조사\013 AI분석 프로그램\001 홈페이지 만들기 경로 복사" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1 cursor-pointer">
           <span>📁</span>
           <span class="hidden md:inline">저장경로 복사</span>
@@ -102,9 +102,17 @@
   <section class="bg-white border-b border-slate-200 pt-7 pb-6">
     <div class="max-w-6xl mx-auto px-4">
       <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-4">
-        <a href="#top" onclick="resetToDefaultTab()" class="flex items-baseline gap-1.5 select-none shrink-0 group">
-          <span class="text-3xl font-black tracking-tight bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">토질부</span>
-          <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-slate-900 text-white group-hover:bg-blue-600 transition">MY AI</span>
+        <a href="https://ep.isaneng.co.kr/s_index_ISAN.aspx?linkurl=" target="_blank" rel="noopener noreferrer" title="(주)이산 홈페이지 바로가기" class="flex items-center gap-3 select-none shrink-0 group">
+          <!-- (주)이산 CI 심볼 (네이비 + 오렌지 육각 마크) -->
+          <svg class="w-12 h-12 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="이산 로고">
+            <path d="M18.5 5L5 11.5V28.5L18.5 35V28.2L11.2 24.6V15.4L18.5 11.8V5Z" fill="#214665"></path>
+            <path d="M21.5 5L35 11.5V28.5L21.5 35V28.2L28.8 24.6V15.4L21.5 11.8V5Z" fill="#E87722"></path>
+          </svg>
+          <!-- 이산 토질부 타이틀 -->
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-black tracking-tight text-[#214665]">이산</span>
+            <span class="text-2xl font-extrabold tracking-tight text-slate-800 group-hover:text-[#E87722] transition-colors">토질부</span>
+          </div>
         </a>
 
         <form onsubmit="handleSearch(event)" class="w-full flex-1">
@@ -154,8 +162,8 @@
             </button>
           </div>
 
-          <div id="tab-subtool-area" class="p-4 bg-gradient-to-r from-blue-50/60 to-indigo-50/40 border-b border-slate-100"></div>
-          <div id="feed-cards-container" class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="tab-subtool-area" class="p-4 bg-gradient-to-r from-blue-50/60 to-indigo-50/40 border-b border-slate-100 hidden"></div>
+          <div id="feed-cards-container" class="p-5 block"></div>
         </div>
 
         <!-- Bottom Quick Scratchpad -->
@@ -353,9 +361,9 @@
       "quickLinks": [
             {
                   "id": "ql1",
-                  "title": "(주) 이산",
-                  "url": "https://ep.isaneng.co.kr/default_ISAN.aspx",
-                  "icon": "🏗️"
+                  "title": "토질부",
+                  "url": "https://pargeuntae.github.io/img-4/",
+                  "icon": "📐"
             },
             {
                   "id": "ql4",
@@ -636,11 +644,11 @@
                   {
                         "id": "c_fit2",
                         "badge": "업무 자동화",
-                        "org": "토질부 전체",
+                        "org": "차봉근 전기탁 이창훈",
                         "date": "2026년 12월",
                         "title": "주간공정회의 자료 자동 생성기 (Python + HWP)",
-                        "views": "25",
-                        "link": ""
+                        "views": "26",
+                        "link": "https://pargeuntae.github.io/Project-Division/AI 활용 사례 카드_re.22.pdf"
                   }
             ],
             "lifestyle": [
