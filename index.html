@@ -52,9 +52,9 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Toast Notification Banner -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 hidden">
-    <span id="toast-icon">🗑️</span>
-    <span id="toast-msg">메모가 삭제되었습니다.</span>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+    <span id="toast-icon">📁</span>
+    <span id="toast-msg">저장 경로가 복사되었습니다! 저장 창 주소란에 Ctrl+V 하세요.</span>
   </div>
 
   <!-- Custom Modal -->
@@ -81,7 +81,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (14:49)</span>
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (15:35)</span>
         <button onclick="copyExportFolderPath()" title="G:\내문서\내 문서\010 지반조사\013 AI분석 프로그램\001 홈페이지 만들기 경로 복사" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1 cursor-pointer">
           <span>📁</span>
           <span class="hidden md:inline">저장경로 복사</span>
@@ -108,10 +108,10 @@
             <path d="M18.5 5L5 11.5V28.5L18.5 35V28.2L11.2 24.6V15.4L18.5 11.8V5Z" fill="#214665"></path>
             <path d="M21.5 5L35 11.5V28.5L21.5 35V28.2L28.8 24.6V15.4L21.5 11.8V5Z" fill="#E87722"></path>
           </svg>
-          <!-- 이산 토질부 타이틀 -->
+          <!-- 이산 박건태 타이틀 -->
           <div class="flex items-baseline gap-2">
             <span class="text-3xl font-black tracking-tight text-[#214665]">이산</span>
-            <span class="text-2xl font-extrabold tracking-tight text-slate-800 group-hover:text-[#E87722] transition-colors">토질부</span>
+            <span class="text-2xl font-extrabold tracking-tight text-slate-800 group-hover:text-[#E87722] transition-colors">박건태</span>
           </div>
         </a>
 
@@ -317,9 +317,11 @@
                   {
                         "id": "c_eng1",
                         "badge": "NEWS",
-                        "title": "형산강 T/K",
-                        "content": "• 1월 현장설명회(황종훈 상무) \n• 교량재가설 1개소, 기초보강, 보축, 신축\n• 연약지반(유찰가능성 높아)",
-                        "link": "https://m.dnews.co.kr/m_home/view.jsp?idxno=202611171117300240430"
+                        "title": "신규프로젝트",
+                        "content": "<div>1. 형산강 T/K</div>• 1월 현장설명회(황종훈 상무) <br>• 교량재가설 1개소, 기초보강, 보축, 신축<br>• 연약지반(유찰가능성 높아)<div><br></div><div>2. 상하수도부 2건</div><div><br></div><div>3. 완도-강진 고속도로 종심제</div><div><span style=\"background-color: transparent; font-size: 1rem;\">• </span>20271월 예상(민태원)</div>",
+                        "link": "https://m.dnews.co.kr/m_home/view.jsp?idxno=202611171117300240430",
+                        "updatedAt": "12월 17일",
+                        "isHtml": true
                   },
                   {
                         "id": "c_eng4",
