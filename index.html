@@ -53,8 +53,8 @@
 
   <!-- Toast Notification Banner -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 hidden">
-    <span id="toast-icon">✅</span>
-    <span id="toast-msg">저장되었습니다.</span>
+    <span id="toast-icon">🗑️</span>
+    <span id="toast-msg">메모가 삭제되었습니다.</span>
   </div>
 
   <!-- Custom Modal -->
@@ -81,7 +81,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (17:59)</span>
+        <span id="last-saved-badge" class="hidden sm:inline text-xs text-slate-400">저장됨 (14:49)</span>
         <button onclick="copyExportFolderPath()" title="G:\내문서\내 문서\010 지반조사\013 AI분석 프로그램\001 홈페이지 만들기 경로 복사" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1 cursor-pointer">
           <span>📁</span>
           <span class="hidden md:inline">저장경로 복사</span>
@@ -294,10 +294,11 @@
                         "id": "c_eng5",
                         "badge": "NEWS",
                         "title": "1217(목) : 부산시 하수관로 신설(SGS)",
-                        "content": "• 김재화 부사장님 EBS가능한데 SGS는 외주업체에서 변경해주면 되는지 확인",
+                        "content": "• <font color=\"#dc2626\">김재화 부사장님 EBS만 가능</font>한데 SGS는 외주업체에서 변경해주면 되는지 확인",
                         "link": "",
                         "color": "white",
-                        "updatedAt": "12월 16일"
+                        "updatedAt": "12월 17일",
+                        "isHtml": true
                   },
                   {
                         "id": "c_eng3",
@@ -323,16 +324,11 @@
                   {
                         "id": "c_eng4",
                         "badge": "NEWS",
-                        "title": "구조조정 및 수주",
-                        "content": "• 수자원부 팀당 1명으로 구조조정 소문남\n• 수자원부 라오스 41억 수주(90%이산)",
-                        "link": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=201608180941478410867"
-                  },
-                  {
-                        "id": "c_eng7",
-                        "badge": "NEWS",
-                        "title": "NEWS 7 (제목 입력)",
-                        "content": "• 우측 상단 [수정] 버튼을 눌러 주요 뉴스 및 발주 정보를 입력하세요.",
-                        "link": ""
+                        "title": "12월 회사동향",
+                        "content": "• 수력부 해체후 수자원부로 이동(3층에는 1팀 이동)<div>• 대표님 7층으로 이사(사장님은 ?)<br>• OM 500억 수주</div><div><span style=\"background-color: transparent; font-size: 1rem;\">• </span>수자원부 라오스 41억 수주(90%이산)</div><div> - 누가누가 더 힘이 센가? </div>",
+                        "link": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=201608180941478410867",
+                        "isHtml": true,
+                        "updatedAt": "12월 17일"
                   },
                   {
                         "id": "c_eng6",
